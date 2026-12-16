@@ -19,7 +19,8 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#f4f4f2">
-<link rel="preload" as="image" href="hero4.jpg">
+<link rel="preload" as="image" href="hero4.jpg" media="(min-width: 801px)">
+<link rel="preload" as="image" href="hero4-m.jpg" media="(max-width: 800px)">
 <script>(function(){var d=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('motion');var f=function(){if(!d.classList.contains('ready'))d.classList.remove('motion')};document.addEventListener('DOMContentLoaded',f);setTimeout(f,4000)}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -40,23 +41,70 @@ button{font:inherit;cursor:pointer}
 /* motion layer (js/motion.js) */
 html.lenis,html.lenis body{height:auto}html.lenis{scroll-behavior:auto}
 .lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}
+::selection{background:rgba(128,54,76,.18)}
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
-.wi{display:inline-block;will-change:transform}
+.wi{display:inline-block;transform-origin:0 100%}
 html.motion:not(.ready) .hero .txt,html.motion:not(.ready) .hero .bg{visibility:hidden}
 html.motion .hero .bg{animation:none;will-change:transform,opacity}
 html.motion .stack:not(.done) i{transition:none}
 .progress{position:fixed;top:0;left:0;right:0;height:2px;background:var(--wine);transform:scaleX(0);transform-origin:left center;z-index:60;pointer-events:none}
 html:not(.motion) .progress{display:none}
-.topnav{position:fixed;top:14px;left:50%;z-index:50;display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;background:rgba(255,255,255,.8);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 0 0 1px rgba(0,0,0,.06),0 12px 30px -18px rgba(0,0,0,.35);transform:translate(-50%,-160%);transition:transform .6s cubic-bezier(.2,.8,.2,1);font:600 13px Montserrat,system-ui,sans-serif;white-space:nowrap}
+/* floating pill nav: links in the hero, brand after it, a slim bar while scrolling down */
+.topnav{position:fixed;top:14px;left:50%;z-index:50;display:flex;align-items:center;gap:2px;height:44px;max-width:min(560px,calc(100vw - 24px));padding:6px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 0 0 1px rgba(0,0,0,.06),0 12px 30px -18px rgba(0,0,0,.35);transform:translate(-50%,-170%);transition:transform .8s cubic-bezier(.22,1,.36,1),max-width .65s cubic-bezier(.22,1,.36,1),height .55s cubic-bezier(.22,1,.36,1),padding .55s cubic-bezier(.22,1,.36,1),background-color .4s,box-shadow .4s;font:600 13px/16px Montserrat,system-ui,sans-serif;white-space:nowrap}
 .topnav.on{transform:translate(-50%,0)}
 html:not(.motion) .topnav{display:none}
-.topnav a{color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:999px;transition:background .25s,color .25s}
+.topnav a{flex:none;color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:999px;transition:background-color .25s,color .25s,opacity .3s}
 .topnav a:hover{background:rgba(0,0,0,.05)}
 .topnav a.act{background:var(--wine);color:#fff}
-.topnav .brand{font-weight:800;letter-spacing:.06em;font-size:12px;padding-left:12px}
+.topnav .brand{font-weight:800;letter-spacing:.06em;font-size:12px;overflow:hidden;max-width:0;padding-left:0;padding-right:0;opacity:0;transition:max-width .7s cubic-bezier(.22,1,.36,1),padding .7s cubic-bezier(.22,1,.36,1),opacity .45s,background-color .25s}
+.topnav.full .brand{max-width:220px;padding:8px 14px 8px 12px;opacity:1}
 .topnav .brand b{color:var(--wine)}
-.topnav a:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+.topnav.compact{max-width:58px;height:8px;padding:0;background:var(--wine);box-shadow:0 8px 22px -10px rgba(128,54,76,.7)}
+.topnav.compact a{opacity:0;pointer-events:none}
+.topnav a:focus-visible{outline:2px solid var(--wine);outline-offset:-2px}
 @media(max-width:520px){.topnav .brand{display:none}.topnav a{padding:8px 12px}}
+/* custom cursor (desktop) */
+.cursor{position:fixed;left:0;top:0;z-index:100;pointer-events:none;opacity:0;transition:opacity .3s}
+.cursor.in{opacity:1}
+.cursor>i{position:absolute;left:0;top:0}
+.cursor u{position:absolute;left:0;top:0;translate:-50% -50%;display:grid;place-items:center;border-radius:999px;text-decoration:none}
+.c-dot u{width:8px;height:8px;background:var(--wine);transition:scale .35s cubic-bezier(.22,1,.36,1),background-color .3s}
+.c-ring u{width:36px;height:36px;border:1.5px solid rgba(128,54,76,.38);transition:width .5s cubic-bezier(.22,1,.36,1),height .5s cubic-bezier(.22,1,.36,1),background-color .35s,border-color .35s,scale .4s cubic-bezier(.3,1.6,.5,1)}
+.c-ring b{font:700 11px/1 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff;opacity:0;transition:opacity .2s;white-space:nowrap}
+.cursor.link .c-ring u{width:56px;height:56px;background:rgba(128,54,76,.07);border-color:rgba(128,54,76,.6)}
+.cursor.link .c-dot u{scale:.6}
+.cursor.label .c-ring u{height:42px;background:var(--wine);border-color:var(--wine)}
+.cursor.label .c-ring b{opacity:1;transition-delay:.1s}
+.cursor.label .c-dot u{scale:0}
+.cursor.down .c-ring u{scale:.86}
+.cursor.dark .c-dot u{background:#fff}
+.cursor.dark .c-ring u{border-color:rgba(255,255,255,.45)}
+.cursor.dark.link .c-ring u{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.75)}
+.cursor.dark.label .c-ring u{background:#fff;border-color:#fff}
+.cursor.dark.label .c-ring b{color:var(--wine)}
+html.has-cursor,html.has-cursor *{cursor:none!important}
+/* curved section edges that open up while scrolling */
+.curve{display:none}
+html.motion .curve{display:block;position:relative;height:var(--ch);margin:-1px 0;overflow:hidden}
+.curve svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.curve.t{--ch:110px;background:var(--soft)}.curve.t path{fill:#303030}
+.curve.b{--ch:96px;background:#303030}.curve.b path{fill:var(--bg)}
+html.motion .film{padding-top:28px}
+html.motion .foot{padding-top:28px}
+@media(max-width:800px){.curve.t{--ch:60px}.curve.b{--ch:52px}}
+/* springy micro-interactions */
+.btn{display:inline-block;transition:background-color .3s,scale .5s cubic-bezier(.3,1.6,.5,1)}
+.btn:hover{background:#6d2d40;scale:1.045}.btn:active{scale:.97}
+.btn .ar{display:inline-block;transition:translate .5s cubic-bezier(.3,1.6,.5,1)}
+.btn:hover .ar{translate:0 3px}
+.hero .open{background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;padding-bottom:3px;transition:background-size .5s cubic-bezier(.22,1,.36,1)}
+.hero .open:hover{background-size:100% 1.5px}
+.chain article{transition:translate .6s cubic-bezier(.3,1.6,.5,1)}
+.chain article:hover{translate:0 -4px}
+.chain article::before{transition:opacity .4s}
+.chain article:hover::before{opacity:1}
+.ct a{transition:color .25s,translate .45s cubic-bezier(.3,1.6,.5,1)}
+.ct a:hover{translate:4px 0}
 </style>
 </head>
 <body>
@@ -74,7 +122,7 @@ html:not(.motion) .topnav{display:none}
 .hero .intro{margin-top:18px;color:var(--mute);max-width:440px;font-size:16px}
 .ctas{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin-top:28px}.btn{background:var(--wine);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:11px 24px;border-radius:999px}
 .hero .open{color:var(--wine2);font-weight:700;font-size:14px;text-decoration:none}
-@media(max-width:800px){.hero{align-items:end;min-height:0}.hero .bg{left:0;right:0;width:100%;aspect-ratio:auto;height:58vh;top:0;bottom:auto;background-size:cover;-webkit-mask-image:linear-gradient(0deg,transparent 0,#000 22%);mask-image:linear-gradient(0deg,transparent 0,#000 22%);background-position:46% 60%}.hero .wrap{padding-top:57vh;padding-bottom:48px}}
+@media(max-width:800px){.hero{align-items:end;min-height:0}.hero .bg{left:0;right:0;width:100%;aspect-ratio:auto;height:58vh;top:0;bottom:auto;background-size:cover;-webkit-mask-image:linear-gradient(0deg,transparent 0,#000 22%);mask-image:linear-gradient(0deg,transparent 0,#000 22%);background-position:46% 60%;background-image:url(hero4-m.jpg)}.hero .wrap{padding-top:57vh;padding-bottom:48px}}
 </style>
 <header class="hero" id="top">
  <div class="bg" role="img" aria-label="Warner Bros. Tower seen from King Salman Road"></div>
@@ -83,7 +131,7 @@ html:not(.motion) .topnav{display:none}
    <h1 class="en">Warner Bros. <span>Tower</span></h1>
    <p data-up>From Story to Screen</p>
    <div class="intro" data-up>A proposed regional headquarters for Warner Bros. Discovery on King Salman Road, Riyadh, exploring how a global creative workplace can respond to its setting and local architectural identity.</div>
-   <div class="ctas" data-up><a class="btn" href="#idea">Explore the project ↓</a><a class="open" href="#book">Open the presentation</a></div>
+   <div class="ctas" data-up><a class="btn" href="#idea">Explore the project <span class="ar">↓</span></a><a class="open" href="#book">Open the presentation</a></div>
   </div>
  </div>
 </header>
@@ -146,9 +194,9 @@ html:not(.motion) .topnav{display:none}
 <style>
 .book .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:26px}
 .book .head p{margin:0;color:var(--mute);max-width:420px}
-.chap{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.chap button{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 16px;font:600 13px Montserrat,sans-serif}.chap button:hover{border-color:var(--wine);color:var(--wine)}
+.chap{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.chap button{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 16px;font:600 13px Montserrat,sans-serif;transition:border-color .25s,color .25s,background-color .3s,scale .45s cubic-bezier(.3,1.6,.5,1)}.chap button:hover{border-color:var(--wine);color:var(--wine);scale:1.04}.chap button:active{scale:.96}.chap button.on{background:var(--wine);border-color:var(--wine);color:#fff}
 .fb{background:var(--soft);border-radius:14px;padding:clamp(12px,2.4vw,28px)}
-.stage{position:relative;aspect-ratio:32/9;perspective:3000px;touch-action:pan-y;user-select:none;cursor:pointer}
+.stage{position:relative;aspect-ratio:32/9;perspective:2600px;touch-action:pan-y;user-select:none;cursor:pointer}
 .stage.one{aspect-ratio:16/9}
 .half{position:absolute;top:0;bottom:0;width:50%;background:#fff center/contain no-repeat}
 .stage.one .half{width:100%}
@@ -162,22 +210,25 @@ html:not(.motion) .topnav{display:none}
 .empty{background:transparent!important;box-shadow:none!important}.empty::after{display:none}
 .leaf{position:absolute;top:0;bottom:0;left:50%;width:50%;transform-origin:left center;transform-style:preserve-3d;z-index:5}
 .stage.one .leaf{left:0;width:100%}
-.leaf>div{position:absolute;inset:0;background:#fff center/contain no-repeat;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.leaf>div{position:absolute;inset:0;overflow:hidden;background:#fff center/contain no-repeat;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .leaf .bk{transform:rotateY(180deg)}
-.leaf .fr::after,.leaf .bk::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.22),transparent 30%);opacity:.0;transition:opacity .45s}
-.leaf.mid .fr::after,.leaf.mid .bk::after{opacity:1}
-.leaf.go{transition:transform .7s cubic-bezier(.4,.1,.25,1)}
+.leaf .sh,.cast{position:absolute;inset:0;opacity:0;pointer-events:none}
+.leaf .fr .sh{background:linear-gradient(90deg,rgba(0,0,0,.36),rgba(0,0,0,.14) 45%,rgba(0,0,0,.24))}
+.leaf .bk .sh{background:linear-gradient(270deg,rgba(0,0,0,.36),rgba(0,0,0,.14) 45%,rgba(0,0,0,.24))}
+.R .cast{background:linear-gradient(90deg,rgba(0,0,0,.34),rgba(0,0,0,.1) 24%,transparent 58%)}
+.L .cast{background:linear-gradient(270deg,rgba(0,0,0,.34),rgba(0,0,0,.1) 24%,transparent 58%)}
+.stage.one .R .cast{background:linear-gradient(90deg,rgba(0,0,0,.26),transparent 50%)}
 .bar{display:flex;align-items:center;gap:10px;margin-top:16px}
-.nb{width:46px;height:46px;border-radius:50%;border:0;background:var(--wine);color:#fff;font-size:22px;line-height:1;display:grid;place-items:center}
+.nb{width:46px;height:46px;border-radius:50%;border:0;background:var(--wine);color:#fff;font-size:22px;line-height:1;display:grid;place-items:center;transition:opacity .3s,background-color .3s,scale .45s cubic-bezier(.3,1.6,.5,1)}.nb:hover:not(:disabled){background:#6d2d40;scale:1.08}.nb:active:not(:disabled){scale:.93}
 .nb:disabled{opacity:.3;cursor:default}
 .nb:focus-visible,.th:focus-visible,.fs:focus-visible{outline:3px solid var(--wine2);outline-offset:2px}
 .cnt{font-weight:700;font-variant-numeric:tabular-nums;margin:0 6px;white-space:nowrap}
 .cnt i{font-style:normal;color:var(--mute);font-weight:500}
 .prog{flex:1;height:3px;background:var(--line);border-radius:3px;overflow:hidden}
 .prog b{display:block;height:100%;width:0;background:var(--wine2);transition:width .4s}
-.fs{border:1.5px solid var(--line);background:transparent;color:var(--ink);height:46px;padding:0 16px;border-radius:999px;font-weight:600;font-size:14px}
+.fs{border:1.5px solid var(--line);background:transparent;color:var(--ink);height:46px;padding:0 16px;border-radius:999px;font-weight:600;font-size:14px;transition:border-color .25s,color .25s,scale .45s cubic-bezier(.3,1.6,.5,1)}.fs:hover{border-color:var(--wine);color:var(--wine);scale:1.04}
 .thumbs{display:flex;gap:8px;overflow-x:auto;margin-top:14px;padding-bottom:6px}
-.th{flex:0 0 108px;aspect-ratio:16/9;border:2px solid transparent;border-radius:5px;padding:0;background:#fff;overflow:hidden;opacity:.55;transition:opacity .2s}
+.th{flex:0 0 108px;aspect-ratio:16/9;border:2px solid transparent;border-radius:5px;padding:0;background:#fff;overflow:hidden;opacity:.55;transition:opacity .3s,border-color .3s}.th:hover{opacity:.9}
 .th img{width:100%;height:100%;object-fit:cover;display:block}
 .th.on{border-color:var(--wine2);opacity:1}
 .fb:fullscreen{background:#111;display:flex;flex-direction:column;justify-content:center;border-radius:0}
@@ -230,12 +281,14 @@ html:not(.motion) .topnav{display:none}
   <p>Watch the project take shape in 21 seconds, as the podium, two towers and three shared masses come together.</p>
  </div>
 </div>
+<div class="curve t" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,100 Q50,-92 100,100 L100,100 L0,100 Z"/></svg></div>
 <section class="film">
  <div class="wrap grid">
   <div class="vid"><video src="film.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video></div>
   <a class="stack" href="#book" aria-label="Open the presentation"><i></i><i></i><i></i><i></i></a>
  </div>
 </section>
+<div class="curve b" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,100 Q50,-92 100,100 L100,100 L0,100 Z"/></svg></div>
 
 <style>
 .foot{padding:64px 0 48px}
@@ -269,13 +322,16 @@ const src=i=>(i>=0&&i<N)?'p/s-'+String(i+1).padStart(2,'0')+'.jpg':'';
 const cache={};
 const load=i=>{if(i<0||i>=N)return Promise.resolve();if(!cache[i]){const im=new Image();im.decoding='async';im.src=src(i);cache[i]=(im.decode?im.decode():new Promise(r=>{im.onload=im.onerror=r})).catch(()=>{})}return cache[i]};
 const pre=i=>{load(i)};
-let queued=0;
+let queued=0,anims=[];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mq=matchMedia('(max-width: 760px)');
+// A calm, paper-like turn: soft start, long gentle landing. Extra clicks speed the queue up.
+const EASE='cubic-bezier(.45,.05,.2,1)',SLOW=1150,QUICK=520,RUSH=2.2;
 tb.innerHTML=Array.from({length:N},(_,i)=>'<button class="th" data-i="'+i+'" aria-label="Go to page '+(i+1)+'"><img src="'+src(i)+'" alt="" loading="lazy"></button>').join('');
 const ths=[...tb.children];
-st.innerHTML='<div class="half L"></div><div class="half R"></div>';
-const L=st.querySelector('.L'),R=st.querySelector('.R');
+const chips=[...document.querySelectorAll('#chap button')];
+st.innerHTML='<div class="half L"><i class="cast"></i></div><div class="half R"><i class="cast"></i></div>';
+const L=st.querySelector('.L'),R=st.querySelector('.R'),cL=L.firstChild,cR=R.firstChild;
 let one=mq.matches,s=0,busy=false;
 // two-page mode: spread s shows left=2s-1, right=2s. one-page mode: s is the page.
 const maxS=()=>one?N-1:Math.ceil((N-1)/2);
@@ -285,31 +341,47 @@ function paint(){st.classList.toggle('one',one);if(one){setH(R,s)}else{setH(L,2*
 function ui(){const ps=pages(s),a=ps[0]+1,b=ps[ps.length-1]+1;
  ths.forEach((t,k)=>t.classList.toggle('on',ps.includes(k)));
  ct.innerHTML=(a===b?a:a+'–'+b)+' <i>/ '+N+'</i>';pb.style.width=(b/N*100)+'%';pv.disabled=s===0;nx.disabled=s===maxS();
+ let c=-1;chips.forEach((x,j)=>{if(+x.dataset.p<=b-1)c=j});chips.forEach((x,j)=>x.classList.toggle('on',j===c));
  const t=ths[ps[0]];tb.scrollTo({left:t.offsetLeft-tb.clientWidth/2+t.clientWidth,behavior:'smooth'});
  const n=one?[s+1,s+2,s-1]:[2*s+1,2*s+2,2*s+3,2*s-3,2*s-2];n.forEach(pre)}
+const rush=()=>anims.forEach(a=>{try{a.updatePlaybackRate?a.updatePlaybackRate(RUSH):(a.playbackRate=RUSH)}catch(_){}});
+function next(){if(queued){const q=Math.sign(queued);queued-=q;turn(q)}}
 async function turn(dir){
  const t=s+dir;if(t<0||t>maxS())return;
- if(busy){queued+=dir;return}
+ if(busy){queued+=dir;rush();return}
  busy=true;
  let fr,bk;
  if(one){fr=dir>0?s:t;bk=-1}else if(dir>0){fr=2*s;bk=2*t-1}else{fr=2*t;bk=2*s-1}
  const need=one?[t,fr]:[fr,bk,2*t-1,2*t];
  await Promise.race([Promise.all(need.map(load)),new Promise(r=>setTimeout(r,1500))]);
- if(reduce){s=t;paint();busy=false;return}
+ if(reduce||!st.animate){s=t;paint();busy=false;next();return}
  const lf=document.createElement('div');lf.className='leaf';
- lf.innerHTML='<div class="fr"></div><div class="bk"></div>';
- const f=lf.firstChild,k=lf.lastChild;f.style.backgroundImage=src(fr)?'url('+src(fr)+')':'none';k.style.backgroundImage=src(bk)?'url('+src(bk)+')':'none';if(!src(bk))k.style.background='var(--soft)';
- if(dir>0){ if(one)setH(R,t); else setH(R,2*t); lf.style.transform='rotateY(0deg)'}
- else { if(!one)setH(L,2*t-1); lf.style.transform='rotateY(-180deg)'}
- st.appendChild(lf);lf.getBoundingClientRect();
- const prev=s;s=t;ui();
- requestAnimationFrame(()=>{lf.classList.add('go','mid');lf.style.transform=dir>0?'rotateY(-180deg)':'rotateY(0deg)';setTimeout(()=>lf.classList.remove('mid'),350)});
+ lf.innerHTML='<div class="fr"><i class="sh"></i></div><div class="bk"><i class="sh"></i></div>';
+ const f=lf.firstChild,k=lf.lastChild;f.style.backgroundImage=src(fr)?'url('+src(fr)+')':'none';k.style.backgroundImage=src(bk)?'url('+src(bk)+')':'none';if(!src(bk))k.style.backgroundColor='var(--soft)';
+ const a0=dir>0?0:-180,a1=dir>0?-180:0;
+ if(dir>0){ if(one)setH(R,t); else setH(R,2*t)}
+ else { if(!one)setH(L,2*t-1)}
+ lf.style.transform='rotateY('+a0+'deg)';
+ st.appendChild(lf);
+ s=t;ui();
+ const o={duration:queued?QUICK:SLOW,easing:EASE,fill:'forwards'};
+ // the face we see first darkens as it turns away; the other face brightens as it lands
+ const first=(dir>0?f:k).firstChild,second=(dir>0?k:f).firstChild;
+ // the page being uncovered sits in the leaf's shadow at first; the page being covered catches it at the end
+ const lift=one?(dir>0?cR:null):(dir>0?cR:cL),land=one?(dir>0?null:cR):(dir>0?cL:cR);
+ anims=[lf.animate([{transform:'rotateY('+a0+'deg)'},{transform:'rotateY('+a1+'deg)'}],o),
+  first.animate([{opacity:0},{opacity:1,offset:.5},{opacity:1}],o),
+  second.animate([{opacity:1},{opacity:1,offset:.5},{opacity:0}],o)];
+ if(lift)anims.push(lift.animate([{opacity:0},{opacity:1,offset:.1},{opacity:0,offset:.55},{opacity:0}],o));
+ if(land)anims.push(land.animate([{opacity:0},{opacity:0,offset:.45},{opacity:.9,offset:.86},{opacity:0}],o));
+ if(queued)rush();
  let fin=false;
- const done=()=>{if(fin)return;fin=true;paint();lf.remove();busy=false;if(queued){const q=Math.sign(queued);queued-=q;turn(q)}};
- lf.addEventListener('transitionend',e=>{if(e.propertyName==='transform')done()});
- setTimeout(done,900);
+ const done=()=>{if(fin)return;fin=true;paint();lf.remove();anims.forEach(a=>{try{a.cancel()}catch(_){}});anims=[];busy=false;next()};
+ anims[0].onfinish=done;
+ setTimeout(done,o.duration+600);
 }
-function jump(p){const t=one?p:Math.ceil(p/2);if(t===s)return;if(busy){setTimeout(()=>jump(p),300);return}if(Math.abs(t-s)===1){turn(t-s);return}Promise.race([Promise.all(pages(t).map(load)),new Promise(r=>setTimeout(r,1200))]).then(()=>{s=t;paint()})}
+function fade(apply){if(reduce||!st.animate){apply();return}const out=st.animate([{opacity:1},{opacity:0}],{duration:170,easing:'ease-in',fill:'forwards'});out.onfinish=()=>{apply();st.animate([{opacity:0},{opacity:1}],{duration:380,easing:'cubic-bezier(.22,1,.36,1)'});out.cancel()}}
+function jump(p){const t=one?p:Math.ceil(p/2);if(t===s)return;if(busy){setTimeout(()=>jump(p),300);return}if(Math.abs(t-s)===1){turn(t-s);return}busy=true;Promise.race([Promise.all(pages(t).map(load)),new Promise(r=>setTimeout(r,1200))]).then(()=>fade(()=>{s=t;paint();busy=false}))}
 pv.onclick=()=>turn(-1);nx.onclick=()=>turn(1);
 tb.onclick=e=>{const b=e.target.closest('.th');if(b)jump(+b.dataset.i)};
 document.getElementById('chap').onclick=e=>{const b=e.target.closest('button');if(b){jump(+b.dataset.p);window.siteScrollTo?siteScrollTo(fb,-90):fb.scrollIntoView({behavior:'smooth',block:'center'})}};
@@ -322,7 +394,10 @@ document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,vide
 document.getElementById('fs').onclick=()=>{try{if(document.fullscreenElement)document.exitFullscreen();else fb.requestFullscreen().catch(()=>{})}catch(_){}};
 mq.addEventListener('change',()=>{const p=pages(s)[0]||0;one=mq.matches;s=one?p:Math.ceil(p/2);paint()});
 paint();
-(async()=>{for(let i=0;i<N;i++){await load(i)}})();
+// Warm the rest of the pages once the hero has loaded, or as soon as the book comes near.
+const warm=()=>{if(warm.on)return;warm.on=1;(async()=>{for(let i=0;i<N;i++){await load(i)}})()};
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){warm();io.disconnect()}},{rootMargin:'1200px 0px'});io.observe(fb)}else warm();
+addEventListener('load',()=>setTimeout(warm,2500));
 }
 </script>
 <script src="js/gsap.min.js"></script>
