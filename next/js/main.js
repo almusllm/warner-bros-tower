@@ -298,7 +298,6 @@ startHero();
   const track = $('#track');
   track.innerHTML = S.map(([n, t]) => `<figure class="scene"><div class="frame"><img src="assets/scenes/scene-${n}${mobile ? '-s' : ''}.webp" alt="Scene ${n}, ${t}" loading="lazy" decoding="async"></div><figcaption class="meta"><h3>${t}</h3><span class="r mono"><i></i>Scene ${n}</span></figcaption></figure>`).join('');
   const pin = $('#scenesPin');
-  const imgs = $$('.scene img', track);
   const count = $('#sceneCount');
   const size = () => { const dist = Math.max(0, track.scrollWidth - innerWidth); pin.style.height = `${dist + innerHeight}px`; return dist; };
   let dist = size();
@@ -308,7 +307,6 @@ startHero();
     onUpdate: (s) => {
       const x = -dist * s.progress;
       track.style.transform = `translate3d(${x}px,0,0)`;
-      imgs.forEach((im) => { const fr = im.parentNode.getBoundingClientRect(); const c = clamp((fr.left + fr.width / 2) / innerWidth - 0.5, -1, 1); im.style.transform = `translate3d(${(-c * 4.6).toFixed(2)}%,0,0)`; });
       count.textContent = `Scene ${pad(Math.min(10, 1 + Math.floor(s.progress * 9.999)))} / 10`;
     },
   });
