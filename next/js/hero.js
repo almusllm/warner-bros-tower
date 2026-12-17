@@ -260,6 +260,7 @@ export class Hero {
     const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(url, (e) => {
       if (e.total) this.listeners.forEach((f) => f({ type: 'progress', value: e.loaded / e.total }));
     });
+    performance.mark('wbt:model');
     gltf.scene.traverse((o) => { if (o.isMesh) { o.material = mat; o.castShadow = o.receiveShadow = true; o.frustumCulled = false; } });
     scene.add(gltf.scene);
 
@@ -304,6 +305,7 @@ export class Hero {
     await this.warm();
     this.ready = true;
     this.readyAt = performance.now();
+    performance.mark('wbt:ready');
     this.listeners.forEach((f) => f({ type: 'ready' }));
     this.loop();
   }
@@ -317,7 +319,9 @@ export class Hero {
     const vis = this.canvas.style.visibility;
     this.canvas.style.visibility = 'hidden';
     try {
+      performance.mark('wbt:warm');
       if (r.compileAsync && r.extensions.has('KHR_parallel_shader_compile')) await r.compileAsync(this.scene, this.camera);
+      performance.mark('wbt:compiled');
       // the opening frame now; the lit frames and the landing are warmed in the background
       // while the visitor reads the title (one per idle frame, see loop)
       this.warmQ = [0.3, 0.6, 0.96];

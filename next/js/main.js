@@ -170,6 +170,7 @@ async function startHero() {
   gsap.to(['#title .over', '#cue'], { autoAlpha: 1, y: 0, duration: 1.1, ease: 'power3.out', stagger: 0.12, delay: 0.3 });
   ascent.classList.remove('intro');
   root.classList.remove('loading');
+  performance.mark('wbt:open');
   window.__hero = hero;
 }
 function fallbackHero() {
