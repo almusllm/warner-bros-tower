@@ -135,7 +135,7 @@ async function startHero() {
   const canvas = $('#tower');
   if (root.classList.contains('no-webgl')) { ascent.classList.remove('intro'); return fallbackHero(); }
   let Hero;
-  try { ({ Hero } = await import('./hero.js' + V)); } catch (e) { console.warn(e); return fallbackHero(); }
+  try { ({ Hero } = await import('./hero.bundle.js' + V)); } catch (e) { console.warn(e); return fallbackHero(); }
   const hero = new Hero(canvas, CUT ? {
     model: 'assets/model/tower.glb' + V, modelLite: 'assets/model/tower-lite.glb' + V, cutout: true,
     render: 'assets/img/final-2560.webp' + V, renderLite: 'assets/img/final-1600.webp' + V,
@@ -170,6 +170,7 @@ async function startHero() {
   gsap.to(['#title .over', '#cue'], { autoAlpha: 1, y: 0, duration: 1.1, ease: 'power3.out', stagger: 0.12, delay: 0.3 });
   ascent.classList.remove('intro');
   root.classList.remove('loading');
+  performance.mark('wbt:open');
   window.__hero = hero;
 }
 function fallbackHero() {
@@ -415,6 +416,11 @@ startHero();
 /* ================= 06 THE FILM ================= */
 {
   const v = $('#video'), film = $('#film');
+  // start buffering the film a little before it comes into view, so it plays straight through
+  if ('IntersectionObserver' in window) {
+    const vo = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { v.preload = 'auto'; if (v.readyState < 3 && v.paused) v.load(); vo.disconnect(); } }, { rootMargin: '1600px 0px' });
+    vo.observe(film);
+  }
   $('#play').addEventListener('click', () => { v.controls = true; v.play(); });
   v.addEventListener('play', () => film.classList.add('playing'));
   v.addEventListener('pause', () => { if (v.currentTime === 0 || v.ended) film.classList.remove('playing'); });

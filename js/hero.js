@@ -34,9 +34,9 @@ const KEYS = [
   { p: 0.00, az: AZ0 + 0,   r: 1700, y: 62,  ty: 78,  fov: 7.7 },   // elevation: a drawing
   { p: 0.07, az: AZ0 + 10,  r: 980,  y: 40,  ty: 66,  fov: 11.5 },
   { p: 0.17, az: AZ0 + 52,  r: 330,  y: 7,   ty: 30,  fov: 42 },   // 00 podium, street level
-  { p: 0.31, az: AZ0 + 120, r: 235,  y: 36,  ty: 40,  fov: 48 },   // 01 HM01, L09-10
-  { p: 0.45, az: AZ0 + 190, r: 215,  y: 66,  ty: 66,  fov: 50 },   // 02 HM02, L16-17
-  { p: 0.59, az: AZ0 + 252, r: 205,  y: 97,  ty: 95,  fov: 50 },   // 03 HM03, L23-24
+  { p: 0.31, az: AZ0 + 120, r: 235,  y: 38,  ty: 41.5, fov: 48 },  // 01 bridge 1, L09-12
+  { p: 0.45, az: AZ0 + 190, r: 215,  y: 70,  ty: 70,  fov: 50 },   // 02 bridge 2, L16-19
+  { p: 0.59, az: AZ0 + 252, r: 205,  y: 100, ty: 100, fov: 50 },   // 03 bridge 3, L23-26
   { p: 0.72, az: AZ0 + 300, r: 190,  y: 172, ty: 132, fov: 46 },   // 04 crown
   { p: 0.81, az: AZ0 + 336, r: 420,  y: 120, ty: 84,  fov: 32 },
   { p: 0.92, az: RENDER_AZ, r: Math.hypot(RENDER_CAM.pos.x, RENDER_CAM.pos.z), y: RENDER_CAM.pos.y, ty: RENDER_CAM.pos.y, fov: RENDER_CAM.vfov },
@@ -45,9 +45,11 @@ const KEYS = [
 export const SCENES = [
   { from: 0.00, to: 0.12 },
   { from: 0.12, to: 0.25, band: [0.6, 23.4] },
-  { from: 0.25, to: 0.38, band: [33.6, 42.0] },
-  { from: 0.38, to: 0.52, band: [63.0, 71.4] },
-  { from: 0.52, to: 0.66, band: [92.4, 100.8] },
+  // each bridge whole, from its soffit to its roof garden, measured on the model; only the bridge
+  // is marked (what stands outside the two towers' footprints), not the towers behind it
+  { from: 0.25, to: 0.38, band: [31.6, 51.4], bridge: true },
+  { from: 0.38, to: 0.52, band: [60.6, 80.4], bridge: true },
+  { from: 0.52, to: 0.66, band: [90.6, 110.4], bridge: true },
   { from: 0.66, to: 0.80, band: [140.0, 151.4] },
   { from: 0.80, to: 1.00 },
 ];
@@ -210,19 +212,27 @@ export class Hero {
     this.mu = {
       uLit: { value: 0 }, uClip: { value: 999 }, uBand: { value: new THREE.Vector2(-99, -98) }, uBandAmt: { value: 0 },
       uWine: { value: new THREE.Color('#80364c') }, uPaperC: { value: new THREE.Color('#f2f0eb') },
+      // the two towers' footprints in plan (centre, axis) and half sizes, read off the model
+      uMask: { value: 0 }, uTw1: { value: new THREE.Vector4(-32.015, 5.495, -0.5647, -0.8253) },
+      uTw2: { value: new THREE.Vector4(34.97, -0.89, -0.3417, -0.9398) }, uTwH: { value: new THREE.Vector4(26.28, 16.92, 26.31, 17.09) },
     };
     const mu = this.mu;
     const patch = (s) => {
       Object.assign(s.uniforms, mu);
-      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying float vWY;')
-        .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvWY = (modelMatrix * vec4(transformed, 1.0)).y;');
+      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying float vWY; varying vec2 vWXZ;')
+        .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvec4 wpB = modelMatrix * vec4(transformed, 1.0); vWY = wpB.y; vWXZ = wpB.xz;');
       s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
-        varying float vWY; uniform float uLit, uClip, uBandAmt; uniform vec2 uBand; uniform vec3 uWine, uPaperC;`)
+        varying float vWY; varying vec2 vWXZ; uniform float uLit, uClip, uBandAmt, uMask; uniform vec2 uBand; uniform vec3 uWine, uPaperC;
+        uniform vec4 uTw1, uTw2, uTwH;
+        float inTw(vec2 p, vec4 t, vec2 h) { vec2 d = p - t.xy; vec2 u = t.zw; vec2 v = vec2(-u.y, u.x);
+          return 1.0 - smoothstep(0.6, 1.6, max(abs(dot(d, u)) - h.x, abs(dot(d, v)) - h.y)); }`)
         .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n if (vWY > uClip) discard;')
         .replace('#include <dithering_fragment>', `#include <dithering_fragment>
           gl_FragColor.rgb = mix(uPaperC, gl_FragColor.rgb, uLit);
           float inBand = smoothstep(uBand.x - 0.6, uBand.x + 0.4, vWY) * (1.0 - smoothstep(uBand.y - 0.4, uBand.y + 0.6, vWY));
           float bandEdge = max(1.0 - smoothstep(0.0, 0.5, abs(vWY - uBand.x)), 1.0 - smoothstep(0.0, 0.5, abs(vWY - uBand.y)));
+          float bridgeOnly = mix(1.0, 1.0 - max(inTw(vWXZ, uTw1, uTwH.xy), inTw(vWXZ, uTw2, uTwH.zw)), uMask);
+          inBand *= bridgeOnly; bandEdge *= bridgeOnly;
           gl_FragColor.rgb = mix(gl_FragColor.rgb, mix(gl_FragColor.rgb, uWine, 0.34), inBand * uBandAmt);
           gl_FragColor.rgb = mix(gl_FragColor.rgb, uWine, bandEdge * uBandAmt * 0.9);
           float pen = 1.0 - smoothstep(0.0, 0.7, abs(vWY - uClip));
@@ -250,6 +260,7 @@ export class Hero {
     const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(url, (e) => {
       if (e.total) this.listeners.forEach((f) => f({ type: 'progress', value: e.loaded / e.total }));
     });
+    performance.mark('wbt:model');
     gltf.scene.traverse((o) => { if (o.isMesh) { o.material = mat; o.castShadow = o.receiveShadow = true; o.frustumCulled = false; } });
     scene.add(gltf.scene);
 
@@ -264,7 +275,7 @@ export class Hero {
     }
     this.fu = {
       uInk: 1, uInkC: new THREE.Color('#191817'), uTexel: new THREE.Vector2(), uCrease: 0.0016,
-      uRender: null, uReveal: 0, uK: 1, uAspect: 1, uRAspect: RENDER_CAM.aspect, uRcy: RENDER_CAM.cy,
+      uRender: Hero.blank(), uReveal: 0, uK: 1, uAspect: 1, uRAspect: RENDER_CAM.aspect, uRcy: RENDER_CAM.cy,
       uTime: 0, uGrain: 0.022, uScreen: 0, uPaper: new THREE.Color('#f2f0eb'), uShift: new THREE.Vector2(), uCrop: new THREE.Vector4(0, 0, 1, 1), uInkFar: 900, uCut: this.opts.cutout ? 1 : 0, uTone: 0,
     };
     this.film = new FilmEffect(this.fu);
@@ -272,10 +283,14 @@ export class Hero {
     composer.addPass(new EffectPass(cam, this.film));
     this.toneExposure = 1;
 
-    // the render the film lands on
-    const tex = await texP;
-    tex.colorSpace = THREE.SRGBColorSpace; tex.minFilter = THREE.LinearMipmapLinearFilter; tex.anisotropy = 4;
-    this.film.uniforms.get('uRender').value = tex;
+    // the render the film lands on: it loads alongside, and the film does not wait for it
+    this.texReady = false;
+    texP.then((tex) => {
+      tex.colorSpace = THREE.SRGBColorSpace; tex.minFilter = THREE.LinearMipmapLinearFilter; tex.anisotropy = 4;
+      this.film.uniforms.get('uRender').value = tex;
+      this.renderer.initTexture(tex);
+      this.texReady = true; this.dirty = true;
+    }).catch((e) => console.warn(e));
 
     // start one step down on integrated and mobile graphics; the governor takes it from there
     let gpu = '';
@@ -287,8 +302,10 @@ export class Hero {
     this.resize();
     this._onResize = () => this.resize();
     addEventListener('resize', this._onResize);
-    await this.warm(tex);
+    await this.warm();
     this.ready = true;
+    this.readyAt = performance.now();
+    performance.mark('wbt:ready');
     this.listeners.forEach((f) => f({ type: 'ready' }));
     this.loop();
   }
@@ -296,18 +313,18 @@ export class Hero {
   /* Compile every shader, fill every shadow and AO target and upload the render before the
      film starts, so the first lit frame (and the landing on the render) never stalls.
      Done behind a hidden canvas while the loader is still up. */
-  async warm(tex) {
+  async warm() {
     const r = this.renderer;
     this.listeners.forEach((f) => f({ type: 'stage', text: 'Preparing the film' }));
     const vis = this.canvas.style.visibility;
     this.canvas.style.visibility = 'hidden';
     try {
+      performance.mark('wbt:warm');
       if (r.compileAsync && r.extensions.has('KHR_parallel_shader_compile')) await r.compileAsync(this.scene, this.camera);
-      r.initTexture(tex);
-      const keep = this.intro;
-      this.intro = 1;
-      for (const p of [0.3, 0.6, 0.96]) { this.apply(p, 0); this.composer.render(); }
-      this.intro = keep;
+      performance.mark('wbt:compiled');
+      // the opening frame now; the lit frames and the landing are warmed in the background
+      // while the visitor reads the title (one per idle frame, see loop)
+      this.warmQ = [0.3, 0.6, 0.96];
       this.apply(0, 0); this.composer.render();
       // give the driver a beat to finish linking before the first visible frame
       await new Promise((res) => requestAnimationFrame(() => requestAnimationFrame(res)));
@@ -413,18 +430,19 @@ export class Hero {
     this.scene.fog.color.copy(this.skyU.uH.value).lerp(new THREE.Color('#f2f0eb'), 1 - lit);
 
     // highlight the level band of the active scene
-    let band = null, amt = 0;
+    let band = null, amt = 0, onlyBridge = false;
     for (const sc of SCENES) {
       if (!sc.band) continue;
       const w = smooth(sc.from, sc.from + 0.035, p) * (1 - smooth(sc.to - 0.035, sc.to, p));
-      if (w > amt) { amt = w; band = sc.band; }
+      if (w > amt) { amt = w; band = sc.band; onlyBridge = !!sc.bridge; }
     }
     if (band) mu.uBand.value.set(band[0], band[1]);
+    mu.uMask.value = onlyBridge ? 1 : 0;
     mu.uBandAmt.value = amt * lit;
 
     // the screen
     fu.get('uScreen').value = this.opts.cutout ? 0 : smooth(0.885, 0.925, p) * (1 - smooth(0.975, 1.0, p) * 0.6);
-    fu.get('uReveal').value = smooth(0.925, 0.99, p);
+    fu.get('uReveal').value = this.texReady ? smooth(0.925, 0.99, p) : 0;
     fu.get('uTime').value = time;
   }
 
@@ -437,6 +455,11 @@ export class Hero {
       const moving = Math.abs(d) > 0.00005;
       // an extra layer of inertia: the camera follows the scroll like a dolly on a track
       this.shown += d * (this.opts.instant ? 1 : 0.075);
+      if (this.warmQ && this.warmQ.length && !this.introAnim && !moving && now - (this.readyAt || now) > 500) {
+        const keep = this.intro; this.intro = 1;
+        this.apply(this.warmQ.shift(), 0); this.composer.render();
+        this.intro = keep; this.dirty = true;
+      }
       const animating = this.introAnim || moving || this.dirty;
       // watch the frame budget while the film is moving and step down if the device is struggling
       if (animating && this.wasAnimating && this.tier < 3) {
@@ -456,6 +479,12 @@ export class Hero {
       this.listeners.forEach((f) => f({ type: 'frame', progress: this.shown, camera: this.camera }));
     };
     this.raf = requestAnimationFrame(tick);
+  }
+
+  static blank() {
+    const t = new THREE.DataTexture(new Uint8Array([242, 240, 235, 0]), 1, 1);
+    t.needsUpdate = true;
+    return t;
   }
 
   playIntro(duration = 2.6) {
