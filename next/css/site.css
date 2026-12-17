@@ -202,7 +202,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .scene .meta .r{display:flex;gap:8px;align-items:center}
 .scene .meta .r i{width:7px;height:7px;border-radius:50%;background:#d0465f}
 .scenes .count{position:absolute;right:var(--gut);bottom:clamp(20px,5vh,48px);color:rgba(242,240,235,.55)}
-@media(max-width:760px){.scene{width:90vw}}
+/* on a phone each render stands tall (about 60% of the screen) and the reel pans across it, so nothing is cut and nothing is tiny */
+@media(max-width:760px){.scene{width:calc(58vh * 1.7778);width:calc(58svh * 1.7778)}}
 
 /* 05 book */
 .book .top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,90px);align-items:end;margin-bottom:clamp(40px,7vh,80px)}
