@@ -214,7 +214,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .chap button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .fb{background:var(--paper-2);border-radius:2px;padding:clamp(12px,2.4vw,30px)}
 .stage{position:relative;aspect-ratio:32/9;perspective:2600px;touch-action:pan-y;user-select:none;cursor:pointer}
-.stage.one{aspect-ratio:16/9}
+.stage.one{aspect-ratio:16/9;overflow:hidden}
 .half{position:absolute;top:0;bottom:0;width:50%;background:#fff center/contain no-repeat}
 .stage.one .half{width:100%}
 .L{left:0;box-shadow:-10px 18px 34px -24px rgba(0,0,0,.35)}

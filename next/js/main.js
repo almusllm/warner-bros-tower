@@ -350,6 +350,7 @@ startHero();
     if (one) { fr = dir > 0 ? s : t; bk = -1; } else if (dir > 0) { fr = 2 * s; bk = 2 * t - 1; } else { fr = 2 * t; bk = 2 * s - 1; }
     await Promise.race([Promise.all((one ? [t, fr] : [fr, bk, 2 * t - 1, 2 * t]).map(load)), new Promise((r) => setTimeout(r, 1500))]);
     if (reduce || !st.animate) { s = t; paint(); busy = false; next(); return; }
+    if (one) { turnOne(dir, t); return; }
     const lf = document.createElement('div'); lf.className = 'leaf';
     lf.innerHTML = '<div class="fr"><i class="sh"></i></div><div class="bk"><i class="sh"></i></div>';
     const f = lf.firstChild, k = lf.lastChild;
@@ -369,6 +370,26 @@ startHero();
     if (queued) rush();
     let fin = false;
     const done = () => { if (fin) return; fin = true; paint(); lf.remove(); anims.forEach((a) => { try { a.cancel(); } catch (_) {} }); anims = []; busy = false; next(); };
+    anims[0].onfinish = done; setTimeout(done, o.duration + 600);
+  }
+  // a single page (phones) turns away around its spine at the left edge and vanishes edge-on, with the next
+  // page already waiting beneath; going back, the previous page swings in over it. Nothing leaves the frame.
+  function turnOne(dir, t) {
+    const lf = document.createElement('div'); lf.className = 'leaf solo';
+    lf.innerHTML = '<div class="fr"><i class="sh"></i></div>';
+    const f = lf.firstChild, sh = f.firstChild;
+    f.style.backgroundImage = `url(${src(dir > 0 ? s : t)})`;
+    if (dir > 0) setH(R, t);
+    const a0 = dir > 0 ? 0 : -90, a1 = dir > 0 ? -90 : 0;
+    lf.style.transform = `rotateY(${a0}deg)`;
+    st.appendChild(lf); s = t; ui();
+    const o = { duration: queued ? QUICK * 0.8 : SLOW * 0.62, easing: dir > 0 ? 'cubic-bezier(.5,.05,.75,.35)' : 'cubic-bezier(.25,.65,.4,1)', fill: 'forwards' };
+    anims = [lf.animate([{ transform: `rotateY(${a0}deg)` }, { transform: `rotateY(${a1}deg)` }], o),
+      sh.animate([{ opacity: dir > 0 ? 0 : 0.6 }, { opacity: dir > 0 ? 0.6 : 0 }], o),
+      cR.animate(dir > 0 ? [{ opacity: 0.7 }, { opacity: 0 }] : [{ opacity: 0 }, { opacity: 0.7 }], o)];
+    if (queued) rush();
+    let fin = false;
+    const done = () => { if (fin) return; fin = true; paint(); lf.remove(); anims.forEach((x) => { try { x.cancel(); } catch (_) {} }); anims = []; busy = false; next(); };
     anims[0].onfinish = done; setTimeout(done, o.duration + 600);
   }
   const fade = (apply) => { if (reduce || !st.animate) { apply(); return; } const out = st.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 170, easing: 'ease-in', fill: 'forwards' }); out.onfinish = () => { apply(); st.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 380, easing: 'cubic-bezier(.22,1,.36,1)' }); out.cancel(); }; };
