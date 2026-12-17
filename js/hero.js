@@ -253,14 +253,14 @@ export class Hero {
     ground.rotation.x = -Math.PI / 2; ground.position.y = -0.72; ground.receiveShadow = true;
     scene.add(ground);
 
-    // the final image loads alongside the model
-    const texP = new THREE.TextureLoader().loadAsync(mobile ? this.opts.renderLite : this.opts.render);
     // the model
     const url = mobile ? (this.opts.modelLite || this.opts.model) : this.opts.model;
     const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(url, (e) => {
       if (e.total) this.listeners.forEach((f) => f({ type: 'progress', value: e.loaded / e.total }));
     });
     performance.mark('wbt:model');
+    // the final image follows the model, so the model has the connection to itself (it is only needed at the end)
+    const texP = new THREE.TextureLoader().loadAsync(mobile ? this.opts.renderLite : this.opts.render);
     gltf.scene.traverse((o) => { if (o.isMesh) { o.material = mat; o.castShadow = o.receiveShadow = true; o.frustumCulled = false; } });
     scene.add(gltf.scene);
 
