@@ -332,7 +332,8 @@ export class Hero {
     cam.lookAt(tgt);
     const vf = lerp(k.fov, 2 * Math.atan(Math.tan(RENDER_CAM.vfov * D2R / 2) * kNow) / D2R, land);
     // on narrow screens keep more of the horizontal view, without going fisheye
-    const widen = portrait ? Math.sqrt(1.6 / aspect) : 1;
+    // and on squarer landscape screens open a little wider, so the elevation clears the title
+    const widen = portrait ? Math.sqrt(1.6 / aspect) : lerp(Math.max(1, 1.78 / aspect), 1, smooth(0.0, 0.16, p));
     cam.fov = lerp(2 * Math.atan(Math.tan(vf * D2R / 2) * widen) / D2R, vf, land);
     cam.updateProjectionMatrix();
     // the render's principal point sits a hair below centre; then shift the whole frame for the layout

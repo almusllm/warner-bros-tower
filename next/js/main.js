@@ -4,6 +4,8 @@ const still = root.classList.contains('still');
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+// cache key for files that change between deploys, taken from this module's own URL
+const V = new URL(import.meta.url).search;
 const mobile = matchMedia('(max-width: 760px)').matches;
 const { gsap, ScrollTrigger } = window;
 gsap.registerPlugin(ScrollTrigger);
@@ -124,10 +126,10 @@ async function startHero() {
   const canvas = $('#tower');
   if (root.classList.contains('no-webgl')) { ascent.classList.remove('intro'); return fallbackHero(); }
   let Hero;
-  try { ({ Hero } = await import('./hero.js')); } catch (e) { console.warn(e); return fallbackHero(); }
+  try { ({ Hero } = await import('./hero.js' + V)); } catch (e) { console.warn(e); return fallbackHero(); }
   const hero = new Hero(canvas, {
-    model: 'assets/model/tower.glb', modelLite: 'assets/model/tower-lite.glb',
-    render: 'assets/img/screen-2560.jpg', renderLite: 'assets/img/screen-1600.jpg',
+    model: 'assets/model/tower.glb' + V, modelLite: 'assets/model/tower-lite.glb' + V,
+    render: 'assets/img/screen-2560.jpg' + V, renderLite: 'assets/img/screen-1600.jpg' + V,
   });
   hero.on((e) => {
     if (e.type === 'progress') { $('#loadBar').style.transform = `scaleX(${e.value})`; $('#loadTxt').textContent = `Loading the model ${Math.round(e.value * 100)}%`; }
