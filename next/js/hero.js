@@ -358,14 +358,15 @@ export class Hero {
     const aspect = this.w / this.h;
     const portrait = aspect < 0.9;
     // the window of the render shown as the screen: all of it on wide screens, the towers on a phone
-    const crop = portrait ? [0.30, 0.0, 0.74, 1.0] : [0, 0, 1, 1];
+    // on a phone the framed render shows the towers only; the cut-out building is shown whole, parcel included
+    const crop = portrait ? (this.opts.cutout ? [0.12, 0.0, 0.92, 1.0] : [0.30, 0.0, 0.74, 1.0]) : [0, 0, 1, 1];
     const cropW = (crop[2] - crop[0]) * 2, cropCx = (crop[0] + crop[2]) - 1;   // in render ndc
     const kFit = portrait ? (cropW * RENDER_CAM.aspect) / (aspect * 1.8) : Math.max(1.14, (RENDER_CAM.aspect / aspect) / 0.8, 1 / 0.7);
     const kNow = lerp(1, kFit, land);
     // where the subject sits in the frame: right of centre on wide screens, high on phones
     const orbit = 1 - smooth(0.78, 0.86, p);
     const sx = portrait ? lerp(0, -cropCx / (kFit * aspect / RENDER_CAM.aspect), land) : lerp(0.4, 0.3, smooth(0.0, 0.12, p)) * orbit * (1 - land);
-    const sy = portrait ? lerp(0.2, 0.22, land) : 0.17 * land;
+    const sy = portrait ? lerp(0.2, this.opts.cutout ? 0.1 : 0.22, land) : 0.17 * land;
     this.film.uniforms.get('uShift').value.set(sx, sy);
     this.film.uniforms.get('uCrop').value.set(...crop);
     const tgt = new THREE.Vector3(0, k.ty, 0);
