@@ -90,7 +90,11 @@ class FilmEffect extends Effect {
       uniform float uInk; uniform vec3 uInkC; uniform vec2 uTexel; uniform float uCrease;
       uniform sampler2D uRender; uniform float uReveal; uniform float uK; uniform float uAspect;
       uniform float uRAspect; uniform float uRcy; uniform float uTime; uniform float uGrain;
-      uniform float uScreen; uniform vec3 uPaper; uniform vec2 uShift; uniform vec4 uCrop; uniform float uInkFar; uniform float uCut;
+      uniform float uScreen; uniform vec3 uPaper; uniform vec2 uShift; uniform vec4 uCrop; uniform float uInkFar; uniform float uCut; uniform float uTone;
+      // Khronos PBR Neutral, applied to the lit model only, so the paper and the final image keep their exact colour
+      vec3 neutral(vec3 c){ float x = min(c.r, min(c.g, c.b)); float o = x < 0.08 ? x - 6.25 * x * x : 0.04; c -= o;
+        float pk = max(c.r, max(c.g, c.b)); const float sc = 0.76; if (pk < sc) return c; const float d = 1. - sc;
+        float np = 1. - d * d / (pk + d - sc); c *= np / pk; float g = 1. - 1. / (0.15 * (pk - np) + 1.); return mix(c, vec3(np), g); }
       float iz(vec2 uv){ return 1.0 / max(-getViewZ(readDepth(uv)), 0.05); }
       float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
       float vnoise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
@@ -102,7 +106,7 @@ class FilmEffect extends Effect {
         float crease = max(abs(l + r - 2. * c), abs(u + d - 2. * c)) / c;
         float e = max(smoothstep(0.015, 0.05, jump), smoothstep(uCrease, uCrease * 3., crease));
         float z = 1. / c; e *= 1. - smoothstep(uInkFar, uInkFar * 2.4, z);
-        vec3 col = mix(ic.rgb, uInkC, e * uInk);
+        vec3 col = mix(mix(ic.rgb, neutral(ic.rgb), uTone), uInkC, e * uInk);
         // the screen: the calibrated D5 render, framed inside the wider model world
         vec2 ndc = uv * 2. - 1.;
         vec2 rn = vec2((ndc.x - uShift.x) * uK * uAspect / uRAspect, (ndc.y - uShift.y) * uK);
@@ -259,11 +263,11 @@ export class Hero {
     this.fu = {
       uInk: 1, uInkC: new THREE.Color('#191817'), uTexel: new THREE.Vector2(), uCrease: 0.0016,
       uRender: null, uReveal: 0, uK: 1, uAspect: 1, uRAspect: RENDER_CAM.aspect, uRcy: RENDER_CAM.cy,
-      uTime: 0, uGrain: 0.022, uScreen: 0, uPaper: new THREE.Color('#f2f0eb'), uShift: new THREE.Vector2(), uCrop: new THREE.Vector4(0, 0, 1, 1), uInkFar: 900, uCut: this.opts.cutout ? 1 : 0,
+      uTime: 0, uGrain: 0.022, uScreen: 0, uPaper: new THREE.Color('#f2f0eb'), uShift: new THREE.Vector2(), uCrop: new THREE.Vector4(0, 0, 1, 1), uInkFar: 900, uCut: this.opts.cutout ? 1 : 0, uTone: 0,
     };
     this.film = new FilmEffect(this.fu);
     this.tone = new ToneMappingEffect({ mode: ToneMappingMode.NEUTRAL });
-    composer.addPass(new EffectPass(cam, this.tone, this.film));
+    composer.addPass(new EffectPass(cam, this.film));
     this.toneExposure = 1;
 
     // the render the film lands on
@@ -386,6 +390,7 @@ export class Hero {
     const intro = this.intro;
     const lit = smooth(0.08, 0.2, p);
     mu.uLit.value = lit;
+    fu.get('uTone').value = lit;
     this.skyU.uLit.value = lit;
     mu.uClip.value = intro < 1 ? lerp(-2, 156, easeInOut(intro)) : 999;
     fu.get('uInk').value = lerp(1.0, 0.42, lit) * (1 - smooth(0.9, 1.0, p) * 0.6);
