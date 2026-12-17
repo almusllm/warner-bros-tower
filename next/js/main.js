@@ -135,7 +135,7 @@ async function startHero() {
   const canvas = $('#tower');
   if (root.classList.contains('no-webgl')) { ascent.classList.remove('intro'); return fallbackHero(); }
   let Hero;
-  try { ({ Hero } = await import('./hero.js' + V)); } catch (e) { console.warn(e); return fallbackHero(); }
+  try { ({ Hero } = await import('./hero.bundle.js' + V)); } catch (e) { console.warn(e); return fallbackHero(); }
   const hero = new Hero(canvas, CUT ? {
     model: 'assets/model/tower.glb' + V, modelLite: 'assets/model/tower-lite.glb' + V, cutout: true,
     render: 'assets/img/final-2560.webp' + V, renderLite: 'assets/img/final-1600.webp' + V,

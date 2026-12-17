@@ -274,7 +274,7 @@ export class Hero {
     }
     this.fu = {
       uInk: 1, uInkC: new THREE.Color('#191817'), uTexel: new THREE.Vector2(), uCrease: 0.0016,
-      uRender: null, uReveal: 0, uK: 1, uAspect: 1, uRAspect: RENDER_CAM.aspect, uRcy: RENDER_CAM.cy,
+      uRender: Hero.blank(), uReveal: 0, uK: 1, uAspect: 1, uRAspect: RENDER_CAM.aspect, uRcy: RENDER_CAM.cy,
       uTime: 0, uGrain: 0.022, uScreen: 0, uPaper: new THREE.Color('#f2f0eb'), uShift: new THREE.Vector2(), uCrop: new THREE.Vector4(0, 0, 1, 1), uInkFar: 900, uCut: this.opts.cutout ? 1 : 0, uTone: 0,
     };
     this.film = new FilmEffect(this.fu);
@@ -282,10 +282,14 @@ export class Hero {
     composer.addPass(new EffectPass(cam, this.film));
     this.toneExposure = 1;
 
-    // the render the film lands on
-    const tex = await texP;
-    tex.colorSpace = THREE.SRGBColorSpace; tex.minFilter = THREE.LinearMipmapLinearFilter; tex.anisotropy = 4;
-    this.film.uniforms.get('uRender').value = tex;
+    // the render the film lands on: it loads alongside, and the film does not wait for it
+    this.texReady = false;
+    texP.then((tex) => {
+      tex.colorSpace = THREE.SRGBColorSpace; tex.minFilter = THREE.LinearMipmapLinearFilter; tex.anisotropy = 4;
+      this.film.uniforms.get('uRender').value = tex;
+      this.renderer.initTexture(tex);
+      this.texReady = true; this.dirty = true;
+    }).catch((e) => console.warn(e));
 
     // start one step down on integrated and mobile graphics; the governor takes it from there
     let gpu = '';
@@ -297,8 +301,9 @@ export class Hero {
     this.resize();
     this._onResize = () => this.resize();
     addEventListener('resize', this._onResize);
-    await this.warm(tex);
+    await this.warm();
     this.ready = true;
+    this.readyAt = performance.now();
     this.listeners.forEach((f) => f({ type: 'ready' }));
     this.loop();
   }
@@ -306,18 +311,16 @@ export class Hero {
   /* Compile every shader, fill every shadow and AO target and upload the render before the
      film starts, so the first lit frame (and the landing on the render) never stalls.
      Done behind a hidden canvas while the loader is still up. */
-  async warm(tex) {
+  async warm() {
     const r = this.renderer;
     this.listeners.forEach((f) => f({ type: 'stage', text: 'Preparing the film' }));
     const vis = this.canvas.style.visibility;
     this.canvas.style.visibility = 'hidden';
     try {
       if (r.compileAsync && r.extensions.has('KHR_parallel_shader_compile')) await r.compileAsync(this.scene, this.camera);
-      r.initTexture(tex);
-      const keep = this.intro;
-      this.intro = 1;
-      for (const p of [0.3, 0.6, 0.96]) { this.apply(p, 0); this.composer.render(); }
-      this.intro = keep;
+      // the opening frame now; the lit frames and the landing are warmed in the background
+      // while the visitor reads the title (one per idle frame, see loop)
+      this.warmQ = [0.3, 0.6, 0.96];
       this.apply(0, 0); this.composer.render();
       // give the driver a beat to finish linking before the first visible frame
       await new Promise((res) => requestAnimationFrame(() => requestAnimationFrame(res)));
@@ -435,7 +438,7 @@ export class Hero {
 
     // the screen
     fu.get('uScreen').value = this.opts.cutout ? 0 : smooth(0.885, 0.925, p) * (1 - smooth(0.975, 1.0, p) * 0.6);
-    fu.get('uReveal').value = smooth(0.925, 0.99, p);
+    fu.get('uReveal').value = this.texReady ? smooth(0.925, 0.99, p) : 0;
     fu.get('uTime').value = time;
   }
 
@@ -448,6 +451,11 @@ export class Hero {
       const moving = Math.abs(d) > 0.00005;
       // an extra layer of inertia: the camera follows the scroll like a dolly on a track
       this.shown += d * (this.opts.instant ? 1 : 0.075);
+      if (this.warmQ && this.warmQ.length && !this.introAnim && !moving && now - (this.readyAt || now) > 500) {
+        const keep = this.intro; this.intro = 1;
+        this.apply(this.warmQ.shift(), 0); this.composer.render();
+        this.intro = keep; this.dirty = true;
+      }
       const animating = this.introAnim || moving || this.dirty;
       // watch the frame budget while the film is moving and step down if the device is struggling
       if (animating && this.wasAnimating && this.tier < 3) {
@@ -467,6 +475,12 @@ export class Hero {
       this.listeners.forEach((f) => f({ type: 'frame', progress: this.shown, camera: this.camera }));
     };
     this.raf = requestAnimationFrame(tick);
+  }
+
+  static blank() {
+    const t = new THREE.DataTexture(new Uint8Array([242, 240, 235, 0]), 1, 1);
+    t.needsUpdate = true;
+    return t;
   }
 
   playIntro(duration = 2.6) {
