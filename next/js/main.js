@@ -416,6 +416,11 @@ startHero();
 /* ================= 06 THE FILM ================= */
 {
   const v = $('#video'), film = $('#film');
+  // start buffering the film a little before it comes into view, so it plays straight through
+  if ('IntersectionObserver' in window) {
+    const vo = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { v.preload = 'auto'; if (v.readyState < 3 && v.paused) v.load(); vo.disconnect(); } }, { rootMargin: '1600px 0px' });
+    vo.observe(film);
+  }
   $('#play').addEventListener('click', () => { v.controls = true; v.play(); });
   v.addEventListener('play', () => film.classList.add('playing'));
   v.addEventListener('pause', () => { if (v.currentTime === 0 || v.ended) film.classList.remove('playing'); });
