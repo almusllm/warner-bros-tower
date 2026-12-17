@@ -184,6 +184,29 @@ async function startHero() {
   performance.mark('wbt:open');
   window.__hero = hero;
   openNow();
+  nudge();
+}
+/* a visitor who waits at the top a few seconds without scrolling gets a small sign showing how to start
+   the film: a finger swiping up on a phone, a mouse wheel on a computer. It leaves as soon as they scroll. */
+function nudge() {
+  if (still) return;
+  const touch = matchMedia('(hover: none), (pointer: coarse)').matches;
+  const el = document.createElement('div');
+  el.className = 'nudge'; el.setAttribute('aria-hidden', 'true');
+  el.innerHTML = touch
+    ? '<svg width="26" height="38" viewBox="0 0 26 38"><path class="trail" d="M13 15V4.5M9 8.3l4-4 4 4" stroke="#80364c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g class="hand"><path d="M10.5 27V17.2a1.9 1.9 0 0 1 3.8 0v6.3l4.6 1a2.2 2.2 0 0 1 1.7 2.5l-.8 5A3.6 3.6 0 0 1 16.2 35h-4a3.6 3.6 0 0 1-2.9-1.4l-3.1-4.1a1.6 1.6 0 0 1 2.4-2.1z" fill="#f2f0eb" stroke="#191817" stroke-width="1.3" stroke-linejoin="round"/></g></svg><span class="mono">Swipe up to start</span>'
+    : '<svg width="22" height="34" viewBox="0 0 22 34"><rect x="1.5" y="1.5" width="19" height="31" rx="9.5" fill="none" stroke="#191817" stroke-width="1.3"/><circle class="wheel" cx="11" cy="10" r="2.1" fill="#80364c"/></svg><span class="mono">Scroll to start</span>';
+  $('.ascent .view').append(el);
+  const moved = () => scrollY > 24;
+  // on a phone it sits just above the title block, whatever the screen height
+  const place = () => {
+    if (!matchMedia('(max-width: 760px)').matches) return;
+    const top = $('#title').getBoundingClientRect().top;
+    el.style.top = 'auto'; el.style.bottom = `${Math.round(innerHeight - top + 14)}px`;
+  };
+  const t = setTimeout(() => { if (!moved()) { place(); el.classList.add('on'); } }, 4000);
+  const off = () => { if (!moved()) return; clearTimeout(t); el.classList.remove('on'); removeEventListener('scroll', off); setTimeout(() => el.remove(), 900); };
+  addEventListener('scroll', off, { passive: true });
 }
 function fallbackHero() {
   root.classList.add('no-webgl');

@@ -282,3 +282,14 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 /* reduced motion: a still, complete page */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* a nudge for visitors who wait at the top without scrolling */
+.nudge{position:absolute;left:50%;bottom:clamp(30px,7vh,70px);z-index:5;display:flex;align-items:center;gap:12px;padding:8px 18px 8px 12px;border:1px solid var(--line-2);border-radius:999px;background:rgba(242,240,235,.92);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--ink);white-space:nowrap;opacity:0;transform:translate(-50%,12px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.nudge.on{opacity:1;transform:translate(-50%,0)}
+.nudge svg{display:block;flex:none;overflow:visible}
+.nudge .hand{animation:nudge-swipe 1.9s cubic-bezier(.45,.05,.2,1) infinite}
+.nudge .trail{animation:nudge-trail 1.9s cubic-bezier(.45,.05,.2,1) infinite}
+.nudge .wheel{animation:nudge-wheel 1.6s ease-in-out infinite}
+@keyframes nudge-swipe{0%{transform:translateY(9px);opacity:0}18%{opacity:1}70%{transform:translateY(-6px);opacity:1}100%{transform:translateY(-9px);opacity:0}}
+@keyframes nudge-trail{0%,20%{opacity:0}60%{opacity:1}100%{opacity:0}}
+@keyframes nudge-wheel{0%{transform:translateY(0);opacity:1}70%{transform:translateY(7px);opacity:0}100%{transform:translateY(0);opacity:0}}
+@media(max-width:760px){.nudge{bottom:auto;top:61%}}
