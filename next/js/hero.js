@@ -243,6 +243,8 @@ export class Hero {
     ground.rotation.x = -Math.PI / 2; ground.position.y = -0.72; ground.receiveShadow = true;
     scene.add(ground);
 
+    // the final image loads alongside the model
+    const texP = new THREE.TextureLoader().loadAsync(mobile ? this.opts.renderLite : this.opts.render);
     // the model
     const url = mobile ? (this.opts.modelLite || this.opts.model) : this.opts.model;
     const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(url, (e) => {
@@ -271,7 +273,7 @@ export class Hero {
     this.toneExposure = 1;
 
     // the render the film lands on
-    const tex = await new THREE.TextureLoader().loadAsync(mobile ? this.opts.renderLite : this.opts.render);
+    const tex = await texP;
     tex.colorSpace = THREE.SRGBColorSpace; tex.minFilter = THREE.LinearMipmapLinearFilter; tex.anisotropy = 4;
     this.film.uniforms.get('uRender').value = tex;
 
