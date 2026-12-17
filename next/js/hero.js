@@ -365,7 +365,7 @@ export class Hero {
     const kNow = lerp(1, kFit, land);
     // where the subject sits in the frame: right of centre on wide screens, high on phones
     const orbit = 1 - smooth(0.78, 0.86, p);
-    const sx = portrait ? lerp(0, -cropCx / (kFit * aspect / RENDER_CAM.aspect), land) : lerp(0.4, 0.3, smooth(0.0, 0.12, p)) * orbit * (1 - land);
+    const sx = portrait ? lerp(0, -cropCx / (kFit * aspect / RENDER_CAM.aspect), land) + 0.16 * (1 - smooth(0.0, 0.12, p)) : lerp(0.4, 0.3, smooth(0.0, 0.12, p)) * orbit * (1 - land);
     const sy = portrait ? lerp(0.2, this.opts.cutout ? 0.1 : 0.22, land) : 0.17 * land;
     this.film.uniforms.get('uShift').value.set(sx, sy);
     this.film.uniforms.get('uCrop').value.set(...crop);
@@ -376,7 +376,7 @@ export class Hero {
     const vf = lerp(k.fov, 2 * Math.atan(Math.tan(RENDER_CAM.vfov * D2R / 2) * kNow) / D2R, land);
     // on narrow screens keep more of the horizontal view, without going fisheye
     // and on squarer landscape screens open a little wider, so the elevation clears the title
-    const widen = portrait ? Math.sqrt(1.6 / aspect) : lerp(Math.max(1, 1.78 / aspect), 1, smooth(0.0, 0.16, p));
+    const widen = portrait ? Math.sqrt(1.6 / aspect) * lerp(1.12, 1, smooth(0.0, 0.16, p)) : lerp(Math.max(1, 1.78 / aspect), 1, smooth(0.0, 0.16, p));
     cam.fov = lerp(2 * Math.atan(Math.tan(vf * D2R / 2) * widen) / D2R, vf, land);
     cam.updateProjectionMatrix();
     // the render's principal point sits a hair below centre; then shift the whole frame for the layout
