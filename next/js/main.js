@@ -438,7 +438,8 @@ startHero();
   const v = $('#video'), film = $('#film');
   // the film's cover arrives after the opening (or when the visitor comes near)
   const cover = () => { if (!v.getAttribute('poster') && v.dataset.poster) v.poster = v.dataset.poster; };
-  afterOpening(cover);
+  // its first bytes (length, size) also wait for the opening; then it reads them as before
+  afterOpening(() => { cover(); if (v.preload === 'none') v.preload = 'metadata'; });
   // start buffering the film a little before it comes into view, so it plays straight through
   if ('IntersectionObserver' in window) {
     const vo = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { cover(); v.preload = 'auto'; if (v.readyState < 3 && v.paused) v.load(); vo.disconnect(); } }, { rootMargin: '1600px 0px' });
