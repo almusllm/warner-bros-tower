@@ -267,9 +267,33 @@ export class Hero {
     this.resize();
     this._onResize = () => this.resize();
     addEventListener('resize', this._onResize);
+    await this.warm(tex);
     this.ready = true;
     this.listeners.forEach((f) => f({ type: 'ready' }));
     this.loop();
+  }
+
+  /* Compile every shader, fill every shadow and AO target and upload the render before the
+     film starts, so the first lit frame (and the landing on the render) never stalls.
+     Done behind a hidden canvas while the loader is still up. */
+  async warm(tex) {
+    const r = this.renderer;
+    this.listeners.forEach((f) => f({ type: 'stage', text: 'Preparing the film' }));
+    const vis = this.canvas.style.visibility;
+    this.canvas.style.visibility = 'hidden';
+    try {
+      if (r.compileAsync && r.extensions.has('KHR_parallel_shader_compile')) await r.compileAsync(this.scene, this.camera);
+      r.initTexture(tex);
+      const keep = this.intro;
+      this.intro = 1;
+      for (const p of [0.3, 0.6, 0.96]) { this.apply(p, 0); this.composer.render(); }
+      this.intro = keep;
+      this.apply(0, 0); this.composer.render();
+      // give the driver a beat to finish linking before the first visible frame
+      await new Promise((res) => requestAnimationFrame(() => requestAnimationFrame(res)));
+    } catch (e) { console.warn(e); }
+    this.canvas.style.visibility = vis;
+    this.dirty = true;
   }
 
   resize() {

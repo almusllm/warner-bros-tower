@@ -133,6 +133,7 @@ async function startHero() {
   });
   hero.on((e) => {
     if (e.type === 'progress') { $('#loadBar').style.transform = `scaleX(${e.value})`; $('#loadTxt').textContent = `Loading the model ${Math.round(e.value * 100)}%`; }
+    if (e.type === 'stage') $('#loadTxt').textContent = e.text;
     if (e.type === 'frame') hud(e.progress, e.camera);
     if (e.type === 'lost') { canvas.style.display = 'none'; fallbackHero(); }
   });
@@ -160,6 +161,7 @@ async function startHero() {
   window.__hero = hero;
 }
 function fallbackHero() {
+  root.classList.add('no-webgl');
   $('#load').classList.add('done');
   ascent.style.height = '100vh';
   $('.ascent .poster').style.opacity = 1;
