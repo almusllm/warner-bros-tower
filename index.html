@@ -1,408 +1,280 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="loading">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Warner Bros. Tower</title>
-<meta name="description" content="Warner Bros. Tower: a proposed regional headquarters for Warner Bros. Discovery on King Salman Road, Riyadh. Design 5 studio project by Abdullah Almusllm, King Saud University.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Warner Bros. Tower · From Story to Screen</title>
+<meta name="description" content="Warner Bros. Tower, a proposed regional headquarters for Warner Bros. Discovery on King Salman Road, Riyadh. Design 5 at King Saud University by Abdullah Almusllm, supervised by Dr. Mohammad Alrajhi.">
 <meta property="og:title" content="Warner Bros. Tower | Abdullah Almusllm">
-<meta property="og:description" content="A proposed regional headquarters in Riyadh designed around one idea: From Story to Screen. Design 5, King Saud University.">
+<meta property="og:description" content="Two towers, three hybrid masses and a public podium on King Salman Road, Riyadh. From story to screen.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://almusllm.github.io/warner-bros-tower/">
 <meta property="og:image" content="https://almusllm.github.io/warner-bros-tower/social.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Warner Bros. Tower at sunset on King Salman Road, Riyadh">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Warner Bros. Tower | Abdullah Almusllm">
 <meta name="twitter:image" content="https://almusllm.github.io/warner-bros-tower/social.jpg">
-<link rel="canonical" href="https://almusllm.github.io/warner-bros-tower/">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#f4f4f2">
-<link rel="preload" as="image" href="hero4.jpg" media="(min-width: 801px)">
-<link rel="preload" as="image" href="hero4-m.jpg" media="(max-width: 800px)">
-<script>(function(){var d=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('motion');var f=function(){if(!d.classList.contains('ready'))d.classList.remove('motion')};document.addEventListener('DOMContentLoaded',f);setTimeout(f,4000)}})();</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light;--bg:#ffffff;--soft:#f4f4f2;--ink:#2b2b2b;--mute:#6b6b6b;--wine:#80364C;--wine2:#80364C;--line:#e3e3e1}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Montserrat,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-weight:800;line-height:1.08;margin:0;text-transform:uppercase}
-.en{font-family:Montserrat,sans-serif;font-weight:800;text-transform:uppercase;line-height:1.05}
-h2 span:not(.w):not(.wi),h1 span:not(.w):not(.wi){color:var(--wine2)}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-button{font:inherit;cursor:pointer}
-.sec{padding:76px 0}
-.sec h2{font-size:clamp(28px,4.4vw,44px)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-/* motion layer (js/motion.js) */
-html.lenis,html.lenis body{height:auto}html.lenis{scroll-behavior:auto}
-.lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}
-::selection{background:rgba(128,54,76,.18)}
-.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
-.wi{display:inline-block;transform-origin:0 100%}
-html.motion:not(.ready) .hero .txt,html.motion:not(.ready) .hero .bg{visibility:hidden}
-html.motion .hero .bg{animation:none;will-change:transform,opacity}
-html.motion .stack:not(.done) i{transition:none}
-.progress{position:fixed;top:0;left:0;right:0;height:2px;background:var(--wine);transform:scaleX(0);transform-origin:left center;z-index:60;pointer-events:none}
-html:not(.motion) .progress{display:none}
-/* floating pill nav: links in the hero, brand after it, a slim bar while scrolling down */
-.topnav{position:fixed;top:14px;left:50%;z-index:50;display:flex;align-items:center;gap:2px;height:44px;max-width:min(560px,calc(100vw - 24px));padding:6px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 0 0 1px rgba(0,0,0,.06),0 12px 30px -18px rgba(0,0,0,.35);transform:translate(-50%,-170%);transition:transform .8s cubic-bezier(.22,1,.36,1),max-width .65s cubic-bezier(.22,1,.36,1),height .55s cubic-bezier(.22,1,.36,1),padding .55s cubic-bezier(.22,1,.36,1),background-color .4s,box-shadow .4s;font:600 13px/16px Montserrat,system-ui,sans-serif;white-space:nowrap}
-.topnav.on{transform:translate(-50%,0)}
-html:not(.motion) .topnav{display:none}
-.topnav a{flex:none;color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:999px;transition:background-color .25s,color .25s,opacity .3s}
-.topnav a:hover{background:rgba(0,0,0,.05)}
-.topnav a.act{background:var(--wine);color:#fff}
-.topnav .brand{font-weight:800;letter-spacing:.06em;font-size:12px;overflow:hidden;max-width:0;padding-left:0;padding-right:0;opacity:0;transition:max-width .7s cubic-bezier(.22,1,.36,1),padding .7s cubic-bezier(.22,1,.36,1),opacity .45s,background-color .25s}
-.topnav.full .brand{max-width:220px;padding:8px 14px 8px 12px;opacity:1}
-.topnav .brand b{color:var(--wine)}
-.topnav.compact{max-width:58px;height:8px;padding:0;background:var(--wine);box-shadow:0 8px 22px -10px rgba(128,54,76,.7)}
-.topnav.compact a{opacity:0;pointer-events:none}
-.topnav a:focus-visible{outline:2px solid var(--wine);outline-offset:-2px}
-@media(max-width:520px){.topnav .brand{display:none}.topnav a{padding:8px 12px}}
-/* custom cursor (desktop) */
-.cursor{position:fixed;left:0;top:0;z-index:100;pointer-events:none;opacity:0;transition:opacity .3s}
-.cursor.in{opacity:1}
-.cursor>i{position:absolute;left:0;top:0}
-.cursor u{position:absolute;left:0;top:0;translate:-50% -50%;display:grid;place-items:center;border-radius:999px;text-decoration:none}
-.c-dot u{width:8px;height:8px;background:var(--wine);transition:scale .35s cubic-bezier(.22,1,.36,1),background-color .3s}
-.c-ring u{width:36px;height:36px;border:1.5px solid rgba(128,54,76,.38);transition:width .5s cubic-bezier(.22,1,.36,1),height .5s cubic-bezier(.22,1,.36,1),background-color .35s,border-color .35s,scale .4s cubic-bezier(.3,1.6,.5,1)}
-.c-ring b{font:700 11px/1 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff;opacity:0;transition:opacity .2s;white-space:nowrap}
-.cursor.link .c-ring u{width:56px;height:56px;background:rgba(128,54,76,.07);border-color:rgba(128,54,76,.6)}
-.cursor.link .c-dot u{scale:.6}
-.cursor.label .c-ring u{height:42px;background:var(--wine);border-color:var(--wine)}
-.cursor.label .c-ring b{opacity:1;transition-delay:.1s}
-.cursor.label .c-dot u{scale:0}
-.cursor.down .c-ring u{scale:.86}
-.cursor.dark .c-dot u{background:#fff}
-.cursor.dark .c-ring u{border-color:rgba(255,255,255,.45)}
-.cursor.dark.link .c-ring u{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.75)}
-.cursor.dark.label .c-ring u{background:#fff;border-color:#fff}
-.cursor.dark.label .c-ring b{color:var(--wine)}
-html.has-cursor,html.has-cursor *{cursor:none!important}
-/* curved section edges that open up while scrolling */
-.curve{display:none}
-html.motion .curve{display:block;position:relative;height:var(--ch);margin:-1px 0;overflow:hidden}
-.curve svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.curve.t{--ch:110px;background:var(--soft)}.curve.t path{fill:#303030}
-.curve.b{--ch:96px;background:#303030}.curve.b path{fill:var(--bg)}
-html.motion .film{padding-top:28px}
-html.motion .foot{padding-top:28px}
-@media(max-width:800px){.curve.t{--ch:60px}.curve.b{--ch:52px}}
-/* springy micro-interactions */
-.btn{display:inline-block;transition:background-color .3s,scale .5s cubic-bezier(.3,1.6,.5,1)}
-.btn:hover{background:#6d2d40;scale:1.045}.btn:active{scale:.97}
-.btn .ar{display:inline-block;transition:translate .5s cubic-bezier(.3,1.6,.5,1)}
-.btn:hover .ar{translate:0 3px}
-.hero .open{background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;padding-bottom:3px;transition:background-size .5s cubic-bezier(.22,1,.36,1)}
-.hero .open:hover{background-size:100% 1.5px}
-.chain article{transition:translate .6s cubic-bezier(.3,1.6,.5,1)}
-.chain article:hover{translate:0 -4px}
-.chain article::before{transition:opacity .4s}
-.chain article:hover::before{opacity:1}
-.ct a{transition:color .25s,translate .45s cubic-bezier(.3,1.6,.5,1)}
-.ct a:hover{translate:4px 0}
-</style>
+<meta name="theme-color" content="#f2f0eb">
+<link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jetbrains-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css?v=202612170419">
+<link rel="preload" href="assets/model/tower.glb?v=202612170419" as="fetch" crossorigin media="(min-width: 801px) and (pointer: fine)">
+<link rel="preload" href="assets/model/tower-lite.glb?v=202612170419" as="fetch" crossorigin media="(max-width: 800px), (pointer: coarse)">
+<script>
+(function(){var d=document.documentElement,c=document.createElement('canvas'),gl=null;
+try{gl=c.getContext('webgl2')}catch(e){}
+if(!gl)d.classList.add('no-webgl');else{try{var x=gl.getExtension('WEBGL_lose_context');x&&x.loseContext()}catch(e){}}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('still');})();
+</script>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/","three/examples/jsm/":"./vendor/three/addons/","postprocessing":"./vendor/postprocessing.js","n8ao":"./vendor/n8ao.js"}}</script>
 </head>
 <body>
-<div class="progress" aria-hidden="true"></div>
-<nav class="topnav" aria-label="Sections"><a class="brand" href="#top">WARNER BROS. <b>TOWER</b></a><a href="#idea">Idea</a><a href="#book">Presentation</a><a href="#film">Film</a></nav>
 
-<style>
-.hero{position:relative;background:#f4f4f2;overflow:hidden;min-height:min(90vh,840px);display:grid;align-items:center}
-.hero .bg{position:absolute;top:0;bottom:0;right:calc(20vw - .605*min(90vh,840px));aspect-ratio:3840/2795;background:url(hero4.jpg) center/100% 100% no-repeat;transform-origin:70% 60%;-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.3) 22%,#000 50%),linear-gradient(0deg,transparent 0,#000 18%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.3) 22%,#000 50%),linear-gradient(0deg,transparent 0,#000 18%);mask-composite:intersect;animation:rise 1.6s cubic-bezier(.2,.7,.2,1) both}
-@keyframes rise{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
-.hero .wrap{position:relative;z-index:1;width:100%;padding-top:72px;padding-bottom:72px}
-.hero .txt{max-width:500px}
-.hero h1{font-size:clamp(40px,6.4vw,84px)}
-.hero p{margin:16px 0 0;font-weight:700;color:var(--wine2);letter-spacing:.14em;text-transform:uppercase;font-size:14px}
-.hero .intro{margin-top:18px;color:var(--mute);max-width:440px;font-size:16px}
-.ctas{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin-top:28px}.btn{background:var(--wine);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:11px 24px;border-radius:999px}
-.hero .open{color:var(--wine2);font-weight:700;font-size:14px;text-decoration:none}
-@media(max-width:800px){.hero{align-items:end;min-height:0}.hero .bg{left:0;right:0;width:100%;aspect-ratio:auto;height:58vh;top:0;bottom:auto;background-size:cover;-webkit-mask-image:linear-gradient(0deg,transparent 0,#000 22%);mask-image:linear-gradient(0deg,transparent 0,#000 22%);background-position:46% 60%;background-image:url(hero4-m.jpg)}.hero .wrap{padding-top:57vh;padding-bottom:48px}}
-</style>
-<header class="hero" id="top">
- <div class="bg" role="img" aria-label="Warner Bros. Tower seen from King Salman Road"></div>
- <div class="wrap">
-  <div class="txt">
-   <h1 class="en">Warner Bros. <span>Tower</span></h1>
-   <p data-up>From Story to Screen</p>
-   <div class="intro" data-up>A proposed regional headquarters for Warner Bros. Discovery on King Salman Road, Riyadh, exploring how a global creative workplace can respond to its setting and local architectural identity.</div>
-   <div class="ctas" data-up><a class="btn" href="#idea">Explore the project <span class="ar">↓</span></a><a class="open" href="#book">Open the presentation</a></div>
+<header class="bar">
+  <a class="mark" href="#top">Warner Bros. <i>Tower</i></a>
+  <div class="now mono" aria-live="polite"><span class="rec"></span><b id="nowN">00</b><span id="nowT">The ascent</span></div>
+  <div class="right">
+    <span class="who mono">Abdullah Almusllm</span>
+    <button class="index mono" id="openMenu" aria-expanded="false" aria-controls="menu"><i></i>Index</button>
   </div>
- </div>
 </header>
 
-<style>
-.idea .lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:start}
-.idea .lead p{font-size:clamp(17px,1.6vw,19px);margin:0 0 16px}
-.chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:52px 0 0;counter-reset:c}
-.chain article{position:relative;padding:22px 26px 6px 0}
-.chain article+article{padding-left:26px;border-left:1px solid var(--line)}
-.chain small{display:block;font-weight:700;color:var(--wine2);font-size:13px;margin-bottom:6px}
-.chain h3{font-size:17px;margin-bottom:10px}
-.chain p{margin:0;color:var(--mute);font-size:15px}
-.chain article::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--wine2);opacity:.25;transform:scaleX(var(--s,1));transform-origin:left center}
-.chain article:last-child::before{opacity:1}
-.close{margin:40px 0 0;color:var(--mute);max-width:760px}
-.prog2{margin-top:48px}
-.prog2 .t{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px}
-.prog2 .t b{font-size:clamp(26px,3.2vw,36px);font-weight:800;color:var(--wine2)}
-.prog2 .t>span{color:var(--mute);font-size:14px}
-.prog2 .t b span{font-variant-numeric:tabular-nums}
-.bars{display:flex;height:16px;border-radius:999px;overflow:hidden;gap:3px}
-.bars i{display:block;height:100%}
-.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
-.keys div{font-size:14px;color:var(--mute);line-height:1.4}
-.keys b{display:block;color:var(--ink);font-size:15px}
-.keys em{font-style:normal;display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
-@media(max-width:900px){.idea .lead{grid-template-columns:minmax(0,1fr)}.chain{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:20px}.chain article:nth-child(3){padding-left:0;border-left:0}.keys{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.chain{grid-template-columns:minmax(0,1fr)}.chain article,.chain article+article{padding-left:0;border-left:0}}
-</style>
-<section class="sec idea" id="idea">
- <div class="wrap">
-  <div class="lead">
-   <h2>Twelve worlds.<br><span>One connected workplace.</span></h2>
-   <div>
-    <p>The project began with a question: how can architecture bring together the people whose work depends on one another?</p>
-    <p>An analysis of the company identified twelve functional families. These were reorganised into eight hybrid zones around shared processes, shaping both the spatial programme and the relationships between teams.</p>
-   </div>
+<nav class="menu" id="menu" aria-label="Index">
+  <div class="top"><span class="mono">Warner Bros. Tower</span><button class="close" id="closeMenu">Close</button></div>
+  <ol>
+    <li><a href="#top"><span>00</span>The ascent<span>360°</span></a></li>
+    <li><a href="#brief"><span>01</span>The brief<span>Riyadh</span></a></li>
+    <li><a href="#route"><span>02</span>Story to screen<span>The route</span></a></li>
+    <li><a href="#form"><span>03</span>Form<span>Six moves</span></a></li>
+    <li><a href="#scenes"><span>04</span>Ten scenes<span>Spatial experience</span></a></li>
+    <li><a href="#book"><span>05</span>The presentation<span>35 pages</span></a></li>
+    <li><a href="#film"><span>06</span>The film<span>21 s</span></a></li>
+    <li><a href="#credits"><span>07</span>Credits<span>Contact</span></a></li>
+  </ol>
+  <div class="foot mono"><span>Design 5 · King Saud University</span><span>2026</span></div>
+</nav>
+
+<main>
+<!-- 00 THE ASCENT -->
+<section class="ascent intro" id="top" aria-label="The ascent: the tower seen from every side">
+  <div class="view">
+    <div class="poster" style="background-image:url(assets/img/screen-1600.jpg?v=202612170419)"></div>
+    <canvas id="tower" aria-hidden="true"></canvas>
+    <div class="load" id="load"><div class="ln"><i id="loadBar"></i></div><span class="mono" id="loadTxt">Loading the model</span></div>
+
+    <div class="hud tl mono" aria-hidden="true">
+      <span id="hudScene">Scene 00</span>
+      <span id="hudTc">00:00:00:00</span>
+    </div>
+
+    <div class="caps">
+      <article class="cap" data-i="0">
+        <div class="k mono"><i></i>00 · Elevation</div>
+        <h2><span class="row"><span>Two towers,</span></span><span class="row"><span><em>joined three times.</em></span></span></h2>
+        <div class="f mono">Screen Tower 154 m · 37 levels<br>Story Tower 121 m · 29 levels</div>
+      </article>
+      <article class="cap" data-i="1">
+        <div class="k mono"><i></i>01 · Podium</div>
+        <h2><span class="row"><span>The ground</span></span><span class="row"><span><em>belongs to visitors.</em></span></span></h2>
+        <div class="f mono">Ground to Level 02 · 15,000 m²</div>
+        <p>The Warner Bros. story, a store, cinemas, a theatre, conferences and exhibitions, wrapped in one continuous loop.</p>
+      </article>
+      <article class="cap" data-i="2">
+        <div class="k mono"><i></i>02 · Hybrid mass 01</div>
+        <h2><span class="row"><span>Regional</span></span><span class="row"><span><em>Activation</em></span></span></h2>
+        <div class="f mono">Levels 09–10 · 1,800 m²</div>
+        <p>The first bridge joins research and strategy in the Story Tower to production and making in the Screen Tower.</p>
+      </article>
+      <article class="cap" data-i="3">
+        <div class="k mono"><i></i>03 · Hybrid mass 02</div>
+        <h2><span class="row"><span>Story</span></span><span class="row"><span><em>to Screen</em></span></span></h2>
+        <div class="f mono">Levels 16–17 · Office bridge +63.00</div>
+        <p>At mid-height, production support crosses back to development and intelligence through a shared workspace.</p>
+      </article>
+      <article class="cap" data-i="4">
+        <div class="k mono"><i></i>04 · Hybrid mass 03</div>
+        <h2><span class="row"><span>Audience</span></span><span class="row"><span><em>&amp; Live Media</em></span></span></h2>
+        <div class="f mono">Levels 23–24 · Rooftop restaurant +92.40</div>
+        <p>The highest bridge carries creative leadership across to post-production, with a restaurant on its roof.</p>
+      </article>
+      <article class="cap" data-i="5">
+        <div class="k mono"><i></i>05 · The crown</div>
+        <h2><span class="row"><span>Brand</span></span><span class="row"><span><em>identity</em></span></span></h2>
+        <div class="f mono">Screen Tower · Level 37 · +146.92</div>
+        <p>From the public podium, the three hybrid masses step upward and culminate in the brand identity.</p>
+      </article>
+    </div>
+
+    <div class="fin" id="fin">
+      <span class="mono">06 · Final render</span>
+      <h2>From story <em>to screen.</em></h2>
+      <p>Everything before this frame was drawn live from the project's Revit model. The last shot is the finished building, seen through the exact same camera.</p>
+    </div>
+
+    <div class="title" id="title">
+      <div>
+        <div class="over mono"><span>Regional headquarters</span><span>King Salman Road, Riyadh</span></div>
+        <h1><span class="row"><span>Warner Bros.</span></span><span class="row"><span><em>Tower</em></span></span></h1>
+      </div>
+      <div class="cue mono" id="cue">
+        <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15.5" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3"/><path d="M17 4.5 L20 1.5 M17 4.5 L20 7.5" stroke="currentColor" stroke-width="1" fill="none"/></svg>
+        <span>Scroll to turn<br>the tower</span>
+      </div>
+    </div>
+
+    <div class="hud br" aria-hidden="true">
+      <div class="data mono"><span id="hudLens">f 400 mm</span><span id="hudAz">Az 101.4°</span></div>
+      <svg class="dial" viewBox="0 0 80 80"><circle class="trk" cx="40" cy="40" r="36"/><circle class="val" id="dialVal" cx="40" cy="40" r="36" stroke-dasharray="226.2" stroke-dashoffset="226.2"/><text id="dialTxt" x="40" y="44" text-anchor="middle">000°</text></svg>
+    </div>
   </div>
-  <div class="chain">
-   <article><small>Analysis</small><h3>Understanding how teams connect</h3><p>Studying the company revealed opportunities to bring related teams together through shared spaces for exchange and collaboration.</p></article>
-   <article><small>Theory</small><h3>Hybridity and resilience</h3><p>Joseph Fenton’s work on hybrid buildings informed the integration of functions. C. S. Holling’s concept of resilience prompted an exploration of how the workplace could adapt over time.</p></article>
-   <article><small>Programme</small><h3>From relationships to spaces</h3><p>Eight hybrid zones guided the area schedule, translating working relationships into spatial connections. A stable structural framework supports reorganising the interior as needs change.</p></article>
-   <article><small>Architecture</small><h3>Two towers. Three shared masses.</h3><p>The Story Tower and Screen Tower are linked by three hybrid masses, the heart of the project, where teams meet, work together and exchange ideas.</p></article>
-  </div>
-  <p class="close">Site, climate and precedent studies informed the building’s form and orientation, while the King Salman Charter for Architecture and Urbanism guided its response to local identity.</p>
-  <div class="prog2">
-   <div class="t"><b><span data-count="116100">116,100</span> m²</b><span>How the area follows the journey</span></div>
-   <div class="bars" role="img" aria-label="Story Tower 36%, Screen Tower 46%, podium 13%, hybrid masses 5%"><i style="width:36.2%;background:#80364C"></i><i style="width:46.2%;background:#a85a70"></i><i style="width:12.9%;background:#c9c9c7"></i><i style="width:4.7%;background:#5e5e64"></i></div>
-   <div class="keys">
-    <div><b><em style="background:#80364C"></em>Story Tower</b>42,050 m² · research, development, creative leadership</div>
-    <div><b><em style="background:#a85a70"></em>Screen Tower</b>53,650 m² · production, post-production, regional leadership</div>
-    <div><b><em style="background:#c9c9c7"></em>Public podium</b>15,000 m² · Different Worlds, cinemas, exhibitions, conferences</div>
-    <div><b><em style="background:#5e5e64"></em>Hybrid masses</b>5,400 m² · the three shared masses between the towers</div>
-   </div>
-  </div>
- </div>
 </section>
 
-<style>
-.book .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:26px}
-.book .head p{margin:0;color:var(--mute);max-width:420px}
-.chap{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.chap button{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 16px;font:600 13px Montserrat,sans-serif;transition:border-color .25s,color .25s,background-color .3s,scale .45s cubic-bezier(.3,1.6,.5,1)}.chap button:hover{border-color:var(--wine);color:var(--wine);scale:1.04}.chap button:active{scale:.96}.chap button.on{background:var(--wine);border-color:var(--wine);color:#fff}
-.fb{background:var(--soft);border-radius:14px;padding:clamp(12px,2.4vw,28px)}
-.stage{position:relative;aspect-ratio:32/9;perspective:2600px;touch-action:pan-y;user-select:none;cursor:pointer}
-.stage.one{aspect-ratio:16/9}
-.half{position:absolute;top:0;bottom:0;width:50%;background:#fff center/contain no-repeat}
-.stage.one .half{width:100%}
-.L{left:0;border-radius:4px 0 0 4px;box-shadow:-10px 18px 34px -24px rgba(0,0,0,.35)}
-.R{left:50%;border-radius:0 4px 4px 0;box-shadow:10px 18px 34px -24px rgba(0,0,0,.35)}
-.stage.one .R{left:0;border-radius:4px}.stage.one .L{display:none}
-.L::after,.R::after{content:"";position:absolute;inset:0;pointer-events:none}
-.L::after{background:linear-gradient(90deg,transparent 88%,rgba(0,0,0,.16))}
-.R::after{background:linear-gradient(90deg,rgba(0,0,0,.18),transparent 12%)}
-.stage.one .R::after{display:none}
-.empty{background:transparent!important;box-shadow:none!important}.empty::after{display:none}
-.leaf{position:absolute;top:0;bottom:0;left:50%;width:50%;transform-origin:left center;transform-style:preserve-3d;z-index:5}
-.stage.one .leaf{left:0;width:100%}
-.leaf>div{position:absolute;inset:0;overflow:hidden;background:#fff center/contain no-repeat;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.leaf .bk{transform:rotateY(180deg)}
-.leaf .sh,.cast{position:absolute;inset:0;opacity:0;pointer-events:none}
-.leaf .fr .sh{background:linear-gradient(90deg,rgba(0,0,0,.36),rgba(0,0,0,.14) 45%,rgba(0,0,0,.24))}
-.leaf .bk .sh{background:linear-gradient(270deg,rgba(0,0,0,.36),rgba(0,0,0,.14) 45%,rgba(0,0,0,.24))}
-.R .cast{background:linear-gradient(90deg,rgba(0,0,0,.34),rgba(0,0,0,.1) 24%,transparent 58%)}
-.L .cast{background:linear-gradient(270deg,rgba(0,0,0,.34),rgba(0,0,0,.1) 24%,transparent 58%)}
-.stage.one .R .cast{background:linear-gradient(90deg,rgba(0,0,0,.26),transparent 50%)}
-.bar{display:flex;align-items:center;gap:10px;margin-top:16px}
-.nb{width:46px;height:46px;border-radius:50%;border:0;background:var(--wine);color:#fff;font-size:22px;line-height:1;display:grid;place-items:center;transition:opacity .3s,background-color .3s,scale .45s cubic-bezier(.3,1.6,.5,1)}.nb:hover:not(:disabled){background:#6d2d40;scale:1.08}.nb:active:not(:disabled){scale:.93}
-.nb:disabled{opacity:.3;cursor:default}
-.nb:focus-visible,.th:focus-visible,.fs:focus-visible{outline:3px solid var(--wine2);outline-offset:2px}
-.cnt{font-weight:700;font-variant-numeric:tabular-nums;margin:0 6px;white-space:nowrap}
-.cnt i{font-style:normal;color:var(--mute);font-weight:500}
-.prog{flex:1;height:3px;background:var(--line);border-radius:3px;overflow:hidden}
-.prog b{display:block;height:100%;width:0;background:var(--wine2);transition:width .4s}
-.fs{border:1.5px solid var(--line);background:transparent;color:var(--ink);height:46px;padding:0 16px;border-radius:999px;font-weight:600;font-size:14px;transition:border-color .25s,color .25s,scale .45s cubic-bezier(.3,1.6,.5,1)}.fs:hover{border-color:var(--wine);color:var(--wine);scale:1.04}
-.thumbs{display:flex;gap:8px;overflow-x:auto;margin-top:14px;padding-bottom:6px}
-.th{flex:0 0 108px;aspect-ratio:16/9;border:2px solid transparent;border-radius:5px;padding:0;background:#fff;overflow:hidden;opacity:.55;transition:opacity .3s,border-color .3s}.th:hover{opacity:.9}
-.th img{width:100%;height:100%;object-fit:cover;display:block}
-.th.on{border-color:var(--wine2);opacity:1}
-.fb:fullscreen{background:#111;display:flex;flex-direction:column;justify-content:center;border-radius:0}
-.fb:fullscreen .stage{max-height:86vh;width:min(100%,306vh);margin:0 auto}.fb:fullscreen .stage.one{width:min(100%,153vh)}
-.fb:fullscreen .thumbs{display:none}.fb:fullscreen .cnt,.fb:fullscreen .fs{color:#fff}
-@media(max-width:600px){.fs{display:none}.th{flex-basis:80px}}
-</style>
-<section class="sec book" id="book" style="padding-top:20px">
- <div class="wrap">
-  <div class="head"><h2>The <span>presentation</span></h2><p>Explore the complete project across 35 pages, from the initial analysis to the architectural proposal. Turn the pages or jump to a chapter.</p></div>
-  <nav class="chap" id="chap"><button data-p="0">Cover</button><button data-p="1">Idea</button><button data-p="5">Site &amp; Form</button><button data-p="9">Spaces &amp; Plans</button><button data-p="26">Systems</button><button data-p="32">Final Views</button></nav>
-  <div class="fb" id="fb">
-   <div class="stage" id="st" tabindex="0" aria-label="Presentation, page by page"></div>
-   <div class="bar">
-    <button class="nb" id="pv" aria-label="Previous page">‹</button>
-    <button class="nb" id="nx" aria-label="Next page">›</button>
-    <span class="cnt" id="ct">1 <i>/ 35</i></span>
-    <div class="prog"><b id="pb"></b></div>
-    <button class="fs" id="fs">Full screen</button>
-   </div>
-   <div class="thumbs" id="tb"></div>
+<!-- 01 THE BRIEF -->
+<section class="sec brief" id="brief">
+  <div class="wrap">
+    <div class="kick mono"><b>01</b><i></i><span>The brief</span></div>
+    <div class="grid">
+      <p class="q" id="question">How can architecture bring together the people whose work depends on <em>one another?</em></p>
+      <div class="body">
+        <p>Warner Bros. Tower is a proposed regional headquarters for Warner Bros. Discovery on King Salman Road in northern Riyadh. Film, television, games and streaming sit inside one company, and the project began by asking how those teams actually work together.</p>
+        <p>The answer is two towers that rise side by side and meet three times. The meeting points are not corridors. They are shared floors, occupied and planted, where work passes from one discipline to the next.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Site</dt><dd>King Salman Road, Riyadh</dd></div>
+        <div><dt>Programme</dt><dd>Regional headquarters</dd></div>
+        <div><dt>Floor area</dt><dd>116,100 m²</dd></div>
+        <div><dt>Studio</dt><dd>Design 5, King Saud University</dd></div>
+        <div><dt>Supervision</dt><dd>Dr. Mohammad Alrajhi</dd></div>
+        <div><dt>Design</dt><dd>Abdullah Almusllm, 2026</dd></div>
+      </dl>
+    </div>
   </div>
- </div>
 </section>
 
-<style>
-.filmhead{background:var(--soft);padding:56px 0 40px}
-.filmhead h2{font-size:clamp(28px,4.4vw,44px);color:var(--wine)}
-.filmhead p{margin:10px 0 0;color:var(--mute);max-width:520px}
-.film{background:#303030;padding:64px 0 72px;overflow:hidden}
-.film .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,80px);align-items:center}
-.vid{justify-self:center;width:min(100%,360px);aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 40px 80px -40px #000}
-.vid video{width:100%;height:100%;display:block;object-fit:cover}
-.stack{position:relative;display:block;width:100%;max-width:660px;justify-self:start;aspect-ratio:16/13}
-.stack i{position:absolute;left:0;bottom:0;width:58%;aspect-ratio:16/9;background:#1d1416 url(cover.jpg) center/cover;border-radius:4px;box-shadow:0 18px 30px -20px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.06);transition:transform .7s cubic-bezier(.3,.1,.2,1)}
-.stack i::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#303030;opacity:var(--f,0)}
-.stack i:nth-child(1){left:34%;bottom:44%;transform:rotate(11deg);--f:.86}
-.stack i:nth-child(2){left:4%;bottom:34%;transform:rotate(-9deg);--f:.8}
-.stack i:nth-child(3){left:30%;bottom:8%;transform:rotate(6deg);--f:.66}
-.stack i:nth-child(4){left:18%;bottom:22%;transform:rotate(-2.5deg);--f:0;box-shadow:0 26px 40px -22px rgba(0,0,0,.5),0 0 0 1px rgba(0,0,0,.06)}
-.stack:hover i:nth-child(4),.stack:focus-visible i:nth-child(4){transform:rotate(-1deg) translateY(-2%)}
-.stack:focus-visible{outline:3px solid var(--wine2);outline-offset:10px;border-radius:6px}
-.film .stack i{box-shadow:0 24px 40px -20px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.06)}
-.film .stack i:nth-child(4){box-shadow:0 30px 50px -20px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.08)}
-@media(max-width:800px){.film .grid{grid-template-columns:minmax(0,1fr)}.film .stack{justify-self:center;max-width:460px}}
-</style>
-<div class="filmhead" id="film">
- <div class="wrap">
-  <h2>The film</h2>
-  <p>Watch the project take shape in 21 seconds, as the podium, two towers and three shared masses come together.</p>
- </div>
-</div>
-<div class="curve t" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,100 Q50,-92 100,100 L100,100 L0,100 Z"/></svg></div>
-<section class="film">
- <div class="wrap grid">
-  <div class="vid"><video src="film.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video></div>
-  <a class="stack" href="#book" aria-label="Open the presentation"><i></i><i></i><i></i><i></i></a>
- </div>
-</section>
-<div class="curve b" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,100 Q50,-92 100,100 L100,100 L0,100 Z"/></svg></div>
-
-<style>
-.foot{padding:64px 0 48px}
-.foot .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;align-items:end}
-.foot h2{font-size:clamp(26px,3.6vw,38px)}
-.foot .role{color:var(--mute);margin:8px 0 0}
-.ct{display:grid;gap:10px}
-.ct a{color:var(--ink);text-decoration:none;font-weight:600;display:flex;gap:12px;align-items:baseline}
-.ct a span{color:var(--wine2);font-size:13px;width:74px;flex:none;font-weight:700}
-.ct a:hover{color:var(--wine2)}
-@media(max-width:600px){.ct a{flex-wrap:wrap;gap:2px 12px;font-size:14px;overflow-wrap:anywhere}.ct a span{width:auto}}
-.fine{margin-top:40px;font-size:13px;color:var(--mute)}
-</style>
-<footer class="foot">
- <div class="wrap">
-  <div class="row">
-   <div><h2>Abdullah <span>Almusllm</span></h2><p class="role">Architecture Student · King Saud University</p></div>
-   <div class="ct"><b style="font-size:15px">Get in touch</b>
-    <a href="mailto:abdullah.tariq.almusllm@gmail.com"><span>Email</span>abdullah.tariq.almusllm@gmail.com</a>
-    <a href="tel:+966580404431"><span>Mobile</span>+966 58 040 4431</a>
-   </div>
+<!-- 02 THE ROUTE -->
+<section class="sec route" id="route">
+  <div class="wrap">
+    <div class="kick mono"><b>02</b><i></i><span>The route</span></div>
+    <div class="top">
+      <h2 class="h2 split">Twelve families of work, eight zones, <em>one route.</em></h2>
+      <p class="lede">The company analysis found twelve functional families, from heritage and brands to stories and Saudi content. Regrouped around shared processes, they became eight zones: seven stacked in the towers, the eighth opened to the public in the podium. The route is the order in which work moves through the building. It starts with content and partnerships, crosses every bridge in turn, and climbs from research to regional leadership.</p>
+    </div>
   </div>
-  <p class="fine">Academic design proposal · Design 5, King Saud University. Warner Bros. names and logos belong to their owners.</p>
- </div>
+  <div class="pin" id="routePin">
+    <div class="board">
+      <svg id="routeSvg" viewBox="0 0 900 640" role="img" aria-label="The conceptual route: from content and partnerships through the Story Tower, the three hybrid masses and the Screen Tower to regional leadership"></svg>
+      <div class="ledger" id="ledger">
+        <div class="row" data-g="story"><b>Story Tower</b><span>42,050 m²</span></div>
+        <div class="row" data-g="bridge"><b>Hybrid masses</b><span>5,400 m²</span></div>
+        <div class="row" data-g="screen"><b>Screen Tower</b><span>53,650 m²</span></div>
+        <div class="row" data-g="podium"><b>Podium</b><span>15,000 m²</span></div>
+        <div class="row tot"><b>Total</b><span>116,100 m²</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 FORM -->
+<section class="sec form" id="form" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="kick mono"><b>03</b><i></i><span>Form</span></div>
+    <h2 class="h2 split">Six moves, from two boxes <em>to a building.</em></h2>
+  </div>
+  <div class="pin" id="formPin">
+    <div class="board">
+      <div class="pics" id="formPics">
+        <img src="assets/dia/mass-01.webp" srcset="assets/dia/mass-01-s.webp 900w, assets/dia/mass-01.webp 2191w" sizes="(max-width: 900px) 92vw, 58vw" alt="Massing step one: two towers" class="on">
+        <img src="assets/dia/mass-02.webp" srcset="assets/dia/mass-02-s.webp 900w, assets/dia/mass-02.webp 2191w" sizes="(max-width: 900px) 92vw, 58vw" alt="Massing step two: the towers turned to the sun, 121 m and 154 m" loading="lazy">
+        <img src="assets/dia/mass-03.webp" srcset="assets/dia/mass-03-s.webp 900w, assets/dia/mass-03.webp 2191w" sizes="(max-width: 900px) 92vw, 58vw" alt="Massing step three: three hybrid masses bridge the towers" loading="lazy">
+        <img src="assets/dia/mass-04.webp" srcset="assets/dia/mass-04-s.webp 900w, assets/dia/mass-04.webp 2191w" sizes="(max-width: 900px) 92vw, 58vw" alt="Massing step four: the podium and its internal loop" loading="lazy">
+        <img src="assets/dia/mass-05.webp" srcset="assets/dia/mass-05-s.webp 900w, assets/dia/mass-05.webp 2191w" sizes="(max-width: 900px) 92vw, 58vw" alt="Massing step five: the green ribbon cuts through the podium" loading="lazy">
+        <img src="assets/dia/mass-06.webp" srcset="assets/dia/mass-06-s.webp 900w, assets/dia/mass-06.webp 2191w" sizes="(max-width: 900px) 92vw, 58vw" alt="Massing step six: the integrated building" loading="lazy">
+      </div>
+      <div class="steps" id="formSteps">
+        <div class="step"><div class="n mono">01 / 06</div><h3>Mass division</h3><p>Two complementary towers follow the company's connected workflow, so that related zones face each other across the gap.</p></div>
+        <div class="step"><div class="n mono">02 / 06</div><h3>Solar orientation</h3><p>The towers turn toward the light: northern daylight for development spaces, controlled light for production. One rises to 121 m, the other to 154 m.</p></div>
+        <div class="step"><div class="n mono">03 / 06</div><h3>Hybrid masses</h3><p>Three masses bridge the towers where related functions meet, their geometry shaped by movement and shared space.</p></div>
+        <div class="step"><div class="n mono">04 / 06</div><h3>Podium and loop</h3><p>The podium carries the broken geometry of the masses down to the ground and forms one continuous loop between formal and interactive experiences.</p></div>
+        <div class="step"><div class="n mono">05 / 06</div><h3>Green ribbon</h3><p>A planted ribbon cuts through the podium and brings landscape, daylight and air inside.</p></div>
+        <div class="step"><div class="n mono">06 / 06</div><h3>Hybrid integration</h3><p>Shared functions, green roofs and indoor and outdoor rooms settle into a single system.</p></div>
+        <div class="tick" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 SCENES -->
+<section class="sec scenes" id="scenes">
+  <div class="wrap">
+    <div class="kick mono"><b>04</b><i></i><span>Spatial experience</span></div>
+    <h2 class="h2 split">Ten scenes, <em>in the order you would walk them.</em></h2>
+  </div>
+  <div class="pin" id="scenesPin">
+    <div class="reel">
+      <div class="track" id="track"></div>
+      <div class="count mono" id="sceneCount">Scene 01 / 10</div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 THE BOOK -->
+<section class="sec book" id="book">
+  <div class="wrap">
+    <div class="kick mono"><b>05</b><i></i><span>The presentation</span></div>
+    <div class="top">
+      <h2 class="h2 split">The jury presentation, <em>page by page.</em></h2>
+      <p>All 35 pages of the final jury, from the company analysis to the grand perspective. Turn the pages, or jump straight to a chapter.</p>
+    </div>
+    <nav class="chap" id="chap" aria-label="Chapters"><button data-p="0">Cover</button><button data-p="1">Analysis</button><button data-p="5">Site &amp; form</button><button data-p="9">Spaces &amp; plans</button><button data-p="26">Systems</button><button data-p="32">Final views</button></nav>
+    <div class="fb" id="fb">
+      <div class="stage" id="st" tabindex="0" aria-label="Presentation, page by page"></div>
+      <div class="fbbar">
+        <button class="nb" id="pv" aria-label="Previous page">‹</button>
+        <button class="nb" id="nx" aria-label="Next page">›</button>
+        <span class="cnt" id="ct">1 <i>/ 35</i></span>
+        <div class="prog"><b id="pb"></b></div>
+        <button class="fs" id="fs">Full screen</button>
+      </div>
+      <div class="thumbs" id="tb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 THE FILM -->
+<section class="sec film" id="film">
+  <div class="wrap grid">
+    <div>
+      <div class="kick mono"><b>06</b><i></i><span>The film</span></div>
+      <h2 class="h2 split">Twenty-one <em>seconds.</em></h2>
+      <p>The podium, the two towers and the three shared masses come together, one after another.</p>
+    </div>
+    <div class="screen">
+      <video id="video" src="assets/film.mp4" poster="assets/poster.jpg" playsinline preload="metadata"></video>
+      <button class="play" id="play" aria-label="Play the film"><span>Play</span></button>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- CREDITS -->
+<footer class="credits" id="credits">
+  <div class="wrap">
+    <h2 class="big split">Warner Bros. <em>Tower</em></h2>
+    <div class="cols">
+      <div><h4>Designed by</h4><p>Abdullah Almusllm</p></div>
+      <div><h4>Supervised by</h4><p>Dr. Mohammad Alrajhi</p></div>
+      <div><h4>Studio</h4><p>Design 5<br>College of Architecture and Planning<br>King Saud University</p></div>
+      <div><h4>Contact</h4><p><a href="mailto:abdullah.tariq.almusllm@gmail.com">abdullah.tariq.almusllm@gmail.com</a><br><a href="tel:+966580404431">+966 58 040 4431</a><br><a href="https://www.linkedin.com/in/abdullah-almusllm" target="_blank" rel="noopener">LinkedIn</a></p></div>
+    </div>
+    <div class="fine mono"><span>Academic design proposal. Warner Bros. names and logos belong to their owners.</span><span>Riyadh, 2026</span></div>
+  </div>
 </footer>
 
-<script>
-{
-const N=35,st=document.getElementById('st'),tb=document.getElementById('tb'),pv=document.getElementById('pv'),nx=document.getElementById('nx'),ct=document.getElementById('ct'),pb=document.getElementById('pb'),fb=document.getElementById('fb');
-const src=i=>(i>=0&&i<N)?'p/s-'+String(i+1).padStart(2,'0')+'.jpg':'';
-const cache={};
-const load=i=>{if(i<0||i>=N)return Promise.resolve();if(!cache[i]){const im=new Image();im.decoding='async';im.src=src(i);cache[i]=(im.decode?im.decode():new Promise(r=>{im.onload=im.onerror=r})).catch(()=>{})}return cache[i]};
-const pre=i=>{load(i)};
-let queued=0,anims=[];
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const mq=matchMedia('(max-width: 760px)');
-// A calm, paper-like turn: soft start, long gentle landing. Extra clicks speed the queue up.
-const EASE='cubic-bezier(.45,.05,.2,1)',SLOW=1150,QUICK=520,RUSH=2.2;
-tb.innerHTML=Array.from({length:N},(_,i)=>'<button class="th" data-i="'+i+'" aria-label="Go to page '+(i+1)+'"><img src="'+src(i)+'" alt="" loading="lazy"></button>').join('');
-const ths=[...tb.children];
-const chips=[...document.querySelectorAll('#chap button')];
-st.innerHTML='<div class="half L"><i class="cast"></i></div><div class="half R"><i class="cast"></i></div>';
-const L=st.querySelector('.L'),R=st.querySelector('.R'),cL=L.firstChild,cR=R.firstChild;
-let one=mq.matches,s=0,busy=false;
-// two-page mode: spread s shows left=2s-1, right=2s. one-page mode: s is the page.
-const maxS=()=>one?N-1:Math.ceil((N-1)/2);
-const pages=x=>one?[x]:[2*x-1,2*x].filter(i=>i>=0&&i<N);
-const setH=(el,i)=>{const u=src(i);el.style.backgroundImage=u?'url('+u+')':'none';el.classList.toggle('empty',!u)};
-function paint(){st.classList.toggle('one',one);if(one){setH(R,s)}else{setH(L,2*s-1);setH(R,2*s)}ui()}
-function ui(){const ps=pages(s),a=ps[0]+1,b=ps[ps.length-1]+1;
- ths.forEach((t,k)=>t.classList.toggle('on',ps.includes(k)));
- ct.innerHTML=(a===b?a:a+'–'+b)+' <i>/ '+N+'</i>';pb.style.width=(b/N*100)+'%';pv.disabled=s===0;nx.disabled=s===maxS();
- let c=-1;chips.forEach((x,j)=>{if(+x.dataset.p<=b-1)c=j});chips.forEach((x,j)=>x.classList.toggle('on',j===c));
- const t=ths[ps[0]];tb.scrollTo({left:t.offsetLeft-tb.clientWidth/2+t.clientWidth,behavior:'smooth'});
- const n=one?[s+1,s+2,s-1]:[2*s+1,2*s+2,2*s+3,2*s-3,2*s-2];n.forEach(pre)}
-const rush=()=>anims.forEach(a=>{try{a.updatePlaybackRate?a.updatePlaybackRate(RUSH):(a.playbackRate=RUSH)}catch(_){}});
-function next(){if(queued){const q=Math.sign(queued);queued-=q;turn(q)}}
-async function turn(dir){
- const t=s+dir;if(t<0||t>maxS())return;
- if(busy){queued+=dir;rush();return}
- busy=true;
- let fr,bk;
- if(one){fr=dir>0?s:t;bk=-1}else if(dir>0){fr=2*s;bk=2*t-1}else{fr=2*t;bk=2*s-1}
- const need=one?[t,fr]:[fr,bk,2*t-1,2*t];
- await Promise.race([Promise.all(need.map(load)),new Promise(r=>setTimeout(r,1500))]);
- if(reduce||!st.animate){s=t;paint();busy=false;next();return}
- const lf=document.createElement('div');lf.className='leaf';
- lf.innerHTML='<div class="fr"><i class="sh"></i></div><div class="bk"><i class="sh"></i></div>';
- const f=lf.firstChild,k=lf.lastChild;f.style.backgroundImage=src(fr)?'url('+src(fr)+')':'none';k.style.backgroundImage=src(bk)?'url('+src(bk)+')':'none';if(!src(bk))k.style.backgroundColor='var(--soft)';
- const a0=dir>0?0:-180,a1=dir>0?-180:0;
- if(dir>0){ if(one)setH(R,t); else setH(R,2*t)}
- else { if(!one)setH(L,2*t-1)}
- lf.style.transform='rotateY('+a0+'deg)';
- st.appendChild(lf);
- s=t;ui();
- const o={duration:queued?QUICK:SLOW,easing:EASE,fill:'forwards'};
- // the face we see first darkens as it turns away; the other face brightens as it lands
- const first=(dir>0?f:k).firstChild,second=(dir>0?k:f).firstChild;
- // the page being uncovered sits in the leaf's shadow at first; the page being covered catches it at the end
- const lift=one?(dir>0?cR:null):(dir>0?cR:cL),land=one?(dir>0?null:cR):(dir>0?cL:cR);
- anims=[lf.animate([{transform:'rotateY('+a0+'deg)'},{transform:'rotateY('+a1+'deg)'}],o),
-  first.animate([{opacity:0},{opacity:1,offset:.5},{opacity:1}],o),
-  second.animate([{opacity:1},{opacity:1,offset:.5},{opacity:0}],o)];
- if(lift)anims.push(lift.animate([{opacity:0},{opacity:1,offset:.1},{opacity:0,offset:.55},{opacity:0}],o));
- if(land)anims.push(land.animate([{opacity:0},{opacity:0,offset:.45},{opacity:.9,offset:.86},{opacity:0}],o));
- if(queued)rush();
- let fin=false;
- const done=()=>{if(fin)return;fin=true;paint();lf.remove();anims.forEach(a=>{try{a.cancel()}catch(_){}});anims=[];busy=false;next()};
- anims[0].onfinish=done;
- setTimeout(done,o.duration+600);
-}
-function fade(apply){if(reduce||!st.animate){apply();return}const out=st.animate([{opacity:1},{opacity:0}],{duration:170,easing:'ease-in',fill:'forwards'});out.onfinish=()=>{apply();st.animate([{opacity:0},{opacity:1}],{duration:380,easing:'cubic-bezier(.22,1,.36,1)'});out.cancel()}}
-function jump(p){const t=one?p:Math.ceil(p/2);if(t===s)return;if(busy){setTimeout(()=>jump(p),300);return}if(Math.abs(t-s)===1){turn(t-s);return}busy=true;Promise.race([Promise.all(pages(t).map(load)),new Promise(r=>setTimeout(r,1200))]).then(()=>fade(()=>{s=t;paint();busy=false}))}
-pv.onclick=()=>turn(-1);nx.onclick=()=>turn(1);
-tb.onclick=e=>{const b=e.target.closest('.th');if(b)jump(+b.dataset.i)};
-document.getElementById('chap').onclick=e=>{const b=e.target.closest('button');if(b){jump(+b.dataset.p);window.siteScrollTo?siteScrollTo(fb,-90):fb.scrollIntoView({behavior:'smooth',block:'center'})}};
-let sx=null,sw=false;
-st.addEventListener('pointerdown',e=>{sx=e.clientX;sw=false});
-st.addEventListener('pointerup',e=>{if(sx===null)return;const d=e.clientX-sx;sx=null;if(Math.abs(d)>40){sw=true;turn(d<0?1:-1)}});
-st.addEventListener('click',e=>{if(sw){sw=false;return}const r=st.getBoundingClientRect();turn(e.clientX-r.left>r.width/2?1:-1)});
-document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,video'))return;const r=fb.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
- if(e.key==='ArrowRight'){e.preventDefault();turn(1)}else if(e.key==='ArrowLeft'){e.preventDefault();turn(-1)}});
-document.getElementById('fs').onclick=()=>{try{if(document.fullscreenElement)document.exitFullscreen();else fb.requestFullscreen().catch(()=>{})}catch(_){}};
-mq.addEventListener('change',()=>{const p=pages(s)[0]||0;one=mq.matches;s=one?p:Math.ceil(p/2);paint()});
-paint();
-// Warm the rest of the pages once the hero has loaded, or as soon as the book comes near.
-const warm=()=>{if(warm.on)return;warm.on=1;(async()=>{for(let i=0;i<N;i++){await load(i)}})()};
-if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){warm();io.disconnect()}},{rootMargin:'1200px 0px'});io.observe(fb)}else warm();
-addEventListener('load',()=>setTimeout(warm,2500));
-}
-</script>
-<script src="js/gsap.min.js"></script>
-<script src="js/ScrollTrigger.min.js"></script>
-<script src="js/lenis.min.js"></script>
-<script src="js/motion.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script type="module" src="js/main.js?v=202612170419"></script>
 </body>
 </html>
