@@ -132,6 +132,7 @@ async function startHero() {
   hero.on((e) => {
     if (e.type === 'progress') { $('#loadBar').style.transform = `scaleX(${e.value})`; $('#loadTxt').textContent = `Loading the model ${Math.round(e.value * 100)}%`; }
     if (e.type === 'frame') hud(e.progress, e.camera);
+    if (e.type === 'lost') { canvas.style.display = 'none'; fallbackHero(); }
   });
   try { await hero.init(); } catch (e) { console.warn(e); return fallbackHero(); }
   $('#load').classList.add('done');

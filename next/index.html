@@ -23,7 +23,7 @@
 <script>
 (function(){var d=document.documentElement,c=document.createElement('canvas'),gl=null;
 try{gl=c.getContext('webgl2')}catch(e){}
-if(!gl)d.classList.add('no-webgl');
+if(!gl)d.classList.add('no-webgl');else{try{var x=gl.getExtension('WEBGL_lose_context');x&&x.loseContext()}catch(e){}}
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('still');})();
 </script>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/","three/examples/jsm/":"./vendor/three/addons/","postprocessing":"./vendor/postprocessing.js","n8ao":"./vendor/n8ao.js"}}</script>

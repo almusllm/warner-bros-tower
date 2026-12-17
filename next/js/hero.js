@@ -29,7 +29,7 @@ const RENDER_AZ = Math.atan2(-RENDER_CAM.pos.z, RENDER_CAM.pos.x) / D2R;   // 10
 // The film turns exactly once (360 degrees) and climbs from the podium to the crown.
 const AZ0 = RENDER_AZ - 360;
 const KEYS = [
-  { p: 0.00, az: AZ0 + 0,   r: 1700, y: 62,  ty: 76,  fov: 6.9 },   // elevation: a drawing
+  { p: 0.00, az: AZ0 + 0,   r: 1700, y: 62,  ty: 78,  fov: 7.7 },   // elevation: a drawing
   { p: 0.07, az: AZ0 + 10,  r: 980,  y: 40,  ty: 66,  fov: 11.5 },
   { p: 0.17, az: AZ0 + 52,  r: 330,  y: 7,   ty: 30,  fov: 42 },   // 00 podium, street level
   { p: 0.31, az: AZ0 + 120, r: 235,  y: 36,  ty: 40,  fov: 48 },   // 01 HM01, L09-10
@@ -150,6 +150,13 @@ export class Hero {
     const dpr = Math.min(window.devicePixelRatio || 1, mobile ? 2 : 1.6);
     const renderer = this.renderer = new THREE.WebGLRenderer({ canvas: this.canvas, antialias: false, stencil: false, depth: true, powerPreference: 'high-performance', preserveDrawingBuffer: !!this.opts.capture });
     renderer.setPixelRatio(dpr);
+    // if the graphics driver drops us, stop cleanly and let the page fall back to the still render
+    this.canvas.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault();
+      this.lost = true;
+      cancelAnimationFrame(this.raf);
+      this.listeners.forEach((f) => f({ type: 'lost' }));
+    }, { once: true });
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFShadowMap;
     renderer.toneMapping = THREE.NoToneMapping;
@@ -159,13 +166,13 @@ export class Hero {
     const cam = this.camera = new THREE.PerspectiveCamera(30, 1, 8, 7000);
 
     // sky dome
-    this.skyU = { uH: { value: new THREE.Color() }, uZ: { value: new THREE.Color() }, uSun: { value: new THREE.Vector3(0, 1, 0) }, uSunC: { value: new THREE.Color('#fff1dc') }, uLit: { value: 0 } };
+    this.skyU = { uH: { value: new THREE.Color() }, uZ: { value: new THREE.Color() }, uSun: { value: new THREE.Vector3(0, 1, 0) }, uSunC: { value: new THREE.Color('#fff1dc') }, uLit: { value: 0 }, uPaperC: { value: new THREE.Color('#f2f0eb') } };
     const sky = new THREE.Mesh(new THREE.SphereGeometry(4500, 48, 24), new THREE.ShaderMaterial({
       side: THREE.BackSide, depthWrite: false, fog: false, uniforms: this.skyU,
       vertexShader: 'varying vec3 vD;void main(){vD=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_Position.z=gl_Position.w;}',
-      fragmentShader: `varying vec3 vD;uniform vec3 uH,uZ,uSun,uSunC;uniform float uLit;
+      fragmentShader: `varying vec3 vD;uniform vec3 uH,uZ,uSun,uSunC,uPaperC;uniform float uLit;
         void main(){float h=clamp(vD.y,0.,1.);vec3 c=mix(uH,uZ,smoothstep(0.0,0.75,pow(h,0.85)));float s=max(dot(vD,uSun),0.);
-        c+=uSunC*(pow(s,64.)*0.5+pow(s,7.)*0.10)*uLit;gl_FragColor=vec4(mix(vec3(0.949,0.941,0.925),c,uLit),1.);}`,
+        c+=uSunC*(pow(s,64.)*0.5+pow(s,7.)*0.10)*uLit;gl_FragColor=vec4(mix(uPaperC,c,uLit),1.);}`,
     }));
     sky.frustumCulled = false;
     scene.add(sky);
@@ -285,7 +292,7 @@ export class Hero {
     const dpr = window.devicePixelRatio || 1;
     const pr = [Math.min(dpr, this.mobile ? 2 : 1.6), Math.min(dpr, 1.25), 1.0, 0.8][t];
     this.renderer.setPixelRatio(pr);
-    this.composer.multisampling = this.mobile || t >= 2 ? 0 : 4;
+    this.composer.multisampling = this.mobile || t >= 2 ? 0 : t === 1 ? 2 : 4;
     if (this.ao) this.ao.enabled = t < 2;
     const sm = [this.mobile ? 2048 : 4096, 2048, 2048, 1024][t];
     if (this.sun.shadow.mapSize.x !== sm) {
@@ -315,7 +322,7 @@ export class Hero {
     const kNow = lerp(1, kFit, land);
     // where the subject sits in the frame: right of centre on wide screens, high on phones
     const orbit = 1 - smooth(0.78, 0.86, p);
-    const sx = portrait ? lerp(0, -cropCx / (kFit * aspect / RENDER_CAM.aspect), land) : lerp(0.42, 0.3, smooth(0.0, 0.12, p)) * orbit * (1 - land);
+    const sx = portrait ? lerp(0, -cropCx / (kFit * aspect / RENDER_CAM.aspect), land) : lerp(0.4, 0.3, smooth(0.0, 0.12, p)) * orbit * (1 - land);
     const sy = portrait ? lerp(0.2, 0.22, land) : 0.17 * land;
     this.film.uniforms.get('uShift').value.set(sx, sy);
     this.film.uniforms.get('uCrop').value.set(...crop);
