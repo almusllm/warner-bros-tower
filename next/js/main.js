@@ -11,6 +11,17 @@ const { gsap, ScrollTrigger } = window;
 gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ ignoreMobileResize: true });
 
+/* ---------- the opening gets the connection to itself ----------
+   Pictures further down the page (the presentation, the massing steps, the film's cover, the fallback
+   still) start downloading once the opening has played, or as soon as the visitor scrolls near them,
+   whichever comes first. Nothing on screen changes; the model just stops sharing the line on a phone. */
+let openNow;
+const opened = new Promise((r) => { openNow = r; });
+const afterOpening = (fn) => opened.then(() => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 300)));
+setTimeout(() => openNow(), 45000);
+const setStill = () => { const p = $('.ascent .poster'); if (p && p.dataset.bg && !p.style.backgroundImage) p.style.backgroundImage = `url(${p.dataset.bg})`; };
+afterOpening(setStill);
+
 /* ---------- smooth scroll ---------- */
 let lenis = null;
 if (!still && window.Lenis) {
@@ -79,7 +90,7 @@ const ascent = $('.ascent');
 const CUT = !new URLSearchParams(location.search).has('screen');
 if (CUT) {
   root.classList.add('cut');
-  $('.ascent .poster').style.backgroundImage = `url(assets/img/final-poster.jpg${V})`;
+  $('.ascent .poster').dataset.bg = `assets/img/final-poster.jpg${V}`;
   const fl = $('#fin .mono'); if (fl) fl.textContent = '06 · Final render';
   const fp = $('#fin p');
   if (fp) fp.textContent = 'Everything before this frame was drawn live from the project\'s Revit model. The last shot is the finished building, seen through the exact same camera.';
@@ -172,12 +183,15 @@ async function startHero() {
   root.classList.remove('loading');
   performance.mark('wbt:open');
   window.__hero = hero;
+  openNow();
 }
 function fallbackHero() {
   root.classList.add('no-webgl');
   $('#load').classList.add('done');
   ascent.style.height = '100vh';
+  setStill();
   $('.ascent .poster').style.opacity = 1;
+  openNow();
   gsap.set('#title', { autoAlpha: 1 });
 }
 startHero();
@@ -289,8 +303,8 @@ startHero();
       ticks.forEach((t, k) => (t.style.transform = `scaleX(${clamp(f - k)})`));
     },
   });
-  // warm the images so the cross-fades never wait
-  addEventListener('load', () => pics.forEach((p) => { p.loading = 'eager'; }));
+  // warm the images so the cross-fades never wait (once the opening has played)
+  afterOpening(() => pics.forEach((p) => { p.loading = 'eager'; }));
 }
 
 /* ================= 04 SCENES ================= */
@@ -319,7 +333,10 @@ startHero();
   const N = 35, st = $('#st'), tb = $('#tb'), pv = $('#pv'), nx = $('#nx'), ct = $('#ct'), pb = $('#pb'), fb = $('#fb');
   const src = (i) => (i >= 0 && i < N ? `p/s-${String(i + 1).padStart(2, '0')}.jpg` : '');
   const cache = {};
-  const load = (i) => { if (i < 0 || i >= N) return Promise.resolve(); if (!cache[i]) { const im = new Image(); im.decoding = 'async'; im.src = src(i); cache[i] = (im.decode ? im.decode() : new Promise((r) => { im.onload = im.onerror = r; })).catch(() => {}); } return cache[i]; };
+  // the pages wait for the opening (or for the visitor to come near the book) before downloading
+  let net = false;
+  const wake = () => { if (net) return; net = true; paint(); };
+  const load = (i) => { if (!net || i < 0 || i >= N) return Promise.resolve(); if (!cache[i]) { const im = new Image(); im.decoding = 'async'; im.src = src(i); cache[i] = (im.decode ? im.decode() : new Promise((r) => { im.onload = im.onerror = r; })).catch(() => {}); } return cache[i]; };
   let queued = 0, anims = [];
   const reduce = still;
   const mq = matchMedia('(max-width: 760px)');
@@ -332,7 +349,7 @@ startHero();
   let one = mq.matches, s = 0, busy = false;
   const maxS = () => (one ? N - 1 : Math.ceil((N - 1) / 2));
   const pages = (x) => (one ? [x] : [2 * x - 1, 2 * x].filter((i) => i >= 0 && i < N));
-  const setH = (el, i) => { const u = src(i); el.style.backgroundImage = u ? `url(${u})` : 'none'; el.classList.toggle('empty', !u); };
+  const setH = (el, i) => { const u = src(i); el.style.backgroundImage = u && net ? `url(${u})` : 'none'; el.classList.toggle('empty', !u); };
   function ui() {
     const ps = pages(s), a = ps[0] + 1, b = ps[ps.length - 1] + 1;
     ths.forEach((t, k) => t.classList.toggle('on', ps.includes(k)));
@@ -345,6 +362,7 @@ startHero();
   const rush = () => anims.forEach((a) => { try { a.updatePlaybackRate ? a.updatePlaybackRate(RUSH) : (a.playbackRate = RUSH); } catch (_) {} });
   const next = () => { if (queued) { const q = Math.sign(queued); queued -= q; turn(q); } };
   async function turn(dir) {
+    wake();
     const t = s + dir; if (t < 0 || t > maxS()) return;
     if (busy) { queued += dir; rush(); return; }
     busy = true;
@@ -395,7 +413,7 @@ startHero();
     anims[0].onfinish = done; setTimeout(done, o.duration + 600);
   }
   const fade = (apply) => { if (reduce || !st.animate) { apply(); return; } const out = st.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 170, easing: 'ease-in', fill: 'forwards' }); out.onfinish = () => { apply(); st.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 380, easing: 'cubic-bezier(.22,1,.36,1)' }); out.cancel(); }; };
-  function jump(p) { const t = one ? p : Math.ceil(p / 2); if (t === s) return; if (busy) { setTimeout(() => jump(p), 300); return; } if (Math.abs(t - s) === 1) { turn(t - s); return; } busy = true; Promise.race([Promise.all(pages(t).map(load)), new Promise((r) => setTimeout(r, 1200))]).then(() => fade(() => { s = t; paint(); busy = false; })); }
+  function jump(p) { wake(); const t = one ? p : Math.ceil(p / 2); if (t === s) return; if (busy) { setTimeout(() => jump(p), 300); return; } if (Math.abs(t - s) === 1) { turn(t - s); return; } busy = true; Promise.race([Promise.all(pages(t).map(load)), new Promise((r) => setTimeout(r, 1200))]).then(() => fade(() => { s = t; paint(); busy = false; })); }
   pv.onclick = () => turn(-1); nx.onclick = () => turn(1);
   tb.onclick = (e) => { const b = e.target.closest('.th'); if (b) jump(+b.dataset.i); };
   $('#chap').onclick = (e) => { const b = e.target.closest('button'); if (b) { jump(+b.dataset.p); go(fb); } };
@@ -408,19 +426,24 @@ startHero();
   document.addEventListener('fullscreenchange', () => { if (!lenis) return; if (document.fullscreenElement) lenis.stop(); else lenis.start(); });
   mq.addEventListener('change', () => { const p = pages(s)[0] || 0; one = mq.matches; s = one ? p : Math.ceil(p / 2); paint(); });
   paint();
-  const warm = () => { if (warm.on) return; warm.on = 1; (async () => { for (let i = 0; i < N; i++) await load(i); })(); };
+  afterOpening(wake);
+  const warm = () => { if (warm.on) return; warm.on = 1; wake(); (async () => { for (let i = 0; i < N; i++) await load(i); })(); };
   if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { warm(); io.disconnect(); } }, { rootMargin: '1200px 0px' }); io.observe(fb); }
+  else wake();
   if (!still) gsap.from('.fb', { y: 60, autoAlpha: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.fb', start: 'top 90%', once: true } });
 }
 
 /* ================= 06 THE FILM ================= */
 {
   const v = $('#video'), film = $('#film');
+  // the film's cover arrives after the opening (or when the visitor comes near)
+  const cover = () => { if (!v.getAttribute('poster') && v.dataset.poster) v.poster = v.dataset.poster; };
+  afterOpening(cover);
   // start buffering the film a little before it comes into view, so it plays straight through
   if ('IntersectionObserver' in window) {
-    const vo = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { v.preload = 'auto'; if (v.readyState < 3 && v.paused) v.load(); vo.disconnect(); } }, { rootMargin: '1600px 0px' });
+    const vo = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { cover(); v.preload = 'auto'; if (v.readyState < 3 && v.paused) v.load(); vo.disconnect(); } }, { rootMargin: '1600px 0px' });
     vo.observe(film);
-  }
+  } else cover();
   $('#play').addEventListener('click', () => { v.controls = true; v.play(); });
   v.addEventListener('play', () => film.classList.add('playing'));
   v.addEventListener('pause', () => { if (v.currentTime === 0 || v.ended) film.classList.remove('playing'); });
