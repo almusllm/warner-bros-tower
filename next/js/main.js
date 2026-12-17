@@ -75,6 +75,15 @@ chapters.forEach(([id, n, t]) => ScrollTrigger.create({ trigger: id, start: 'top
 
 /* ================= 00 THE ASCENT ================= */
 const ascent = $('.ascent');
+// the last shot: the finished building cut out on the page (default), or the framed render (?screen)
+const CUT = !new URLSearchParams(location.search).has('screen');
+if (CUT) {
+  root.classList.add('cut');
+  $('.ascent .poster').style.backgroundImage = `url(assets/img/final-poster.jpg${V})`;
+  const fl = $('#fin .mono'); if (fl) fl.textContent = '06 · Final render';
+  const fp = $('#fin p');
+  if (fp) fp.textContent = 'Everything before this frame was drawn live from the project\'s Revit model. The last shot is the finished building, seen through the exact same camera.';
+}
 const caps = $$('.cap');
 let activeCap = -1;
 const capRanges = [[0.03, 0.11], [0.13, 0.245], [0.26, 0.375], [0.39, 0.515], [0.53, 0.655], [0.67, 0.79]];
@@ -127,7 +136,10 @@ async function startHero() {
   if (root.classList.contains('no-webgl')) { ascent.classList.remove('intro'); return fallbackHero(); }
   let Hero;
   try { ({ Hero } = await import('./hero.js' + V)); } catch (e) { console.warn(e); return fallbackHero(); }
-  const hero = new Hero(canvas, {
+  const hero = new Hero(canvas, CUT ? {
+    model: 'assets/model/tower.glb' + V, modelLite: 'assets/model/tower-lite.glb' + V, cutout: true,
+    render: 'assets/img/final-2560.webp' + V, renderLite: 'assets/img/final-1600.webp' + V,
+  } : {
     model: 'assets/model/tower.glb' + V, modelLite: 'assets/model/tower-lite.glb' + V,
     render: 'assets/img/screen-2560.jpg' + V, renderLite: 'assets/img/screen-1600.jpg' + V,
   });
@@ -140,9 +152,9 @@ async function startHero() {
   try { await hero.init(); } catch (e) { console.warn(e); return fallbackHero(); }
   $('#load').classList.add('done');
   ScrollTrigger.create({
-    trigger: ascent, start: 'top top', end: 'bottom bottom',
+    // the film ends one screen before the section does: that last screen is where the brief slides over it
+    trigger: ascent, start: 'top top', end: () => `bottom-=${still || root.classList.contains('no-webgl') ? 0 : innerHeight} bottom`, invalidateOnRefresh: true,
     onUpdate: (s) => hero.set(s.progress),
-    onToggle: (s) => { hero.paused = !s.isActive && s.progress >= 1; },
   });
   ScrollTrigger.create({ trigger: ascent, start: 'top top', end: 'bottom top', onLeave: () => { hero.paused = true; }, onEnterBack: () => { hero.paused = false; hero.dirty = true; } });
   // the entrance: the elevation is plotted from the ground up, then the title arrives

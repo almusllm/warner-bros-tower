@@ -28,6 +28,8 @@ const RENDER_AZ = Math.atan2(-RENDER_CAM.pos.z, RENDER_CAM.pos.x) / D2R;   // 10
 /* ---------- camera keys: progress, azimuth, distance, height, target height, vertical fov ---------- */
 // The film turns exactly once (360 degrees) and climbs from the podium to the crown.
 const AZ0 = RENDER_AZ - 360;
+// the camera is on the render's camera from here on, so the last image can develop exactly over the model
+const LAND = 0.92;
 const KEYS = [
   { p: 0.00, az: AZ0 + 0,   r: 1700, y: 62,  ty: 78,  fov: 7.7 },   // elevation: a drawing
   { p: 0.07, az: AZ0 + 10,  r: 980,  y: 40,  ty: 66,  fov: 11.5 },
@@ -36,8 +38,8 @@ const KEYS = [
   { p: 0.45, az: AZ0 + 190, r: 215,  y: 66,  ty: 66,  fov: 50 },   // 02 HM02, L16-17
   { p: 0.59, az: AZ0 + 252, r: 205,  y: 97,  ty: 95,  fov: 50 },   // 03 HM03, L23-24
   { p: 0.72, az: AZ0 + 300, r: 190,  y: 172, ty: 132, fov: 46 },   // 04 crown
-  { p: 0.85, az: AZ0 + 336, r: 420,  y: 120, ty: 84,  fov: 32 },
-  { p: 1.00, az: RENDER_AZ, r: Math.hypot(RENDER_CAM.pos.x, RENDER_CAM.pos.z), y: RENDER_CAM.pos.y, ty: RENDER_CAM.pos.y, fov: RENDER_CAM.vfov },
+  { p: 0.81, az: AZ0 + 336, r: 420,  y: 120, ty: 84,  fov: 32 },
+  { p: 0.92, az: RENDER_AZ, r: Math.hypot(RENDER_CAM.pos.x, RENDER_CAM.pos.z), y: RENDER_CAM.pos.y, ty: RENDER_CAM.pos.y, fov: RENDER_CAM.vfov },
 ];
 // the scenes the captions follow
 export const SCENES = [
@@ -88,9 +90,11 @@ class FilmEffect extends Effect {
       uniform float uInk; uniform vec3 uInkC; uniform vec2 uTexel; uniform float uCrease;
       uniform sampler2D uRender; uniform float uReveal; uniform float uK; uniform float uAspect;
       uniform float uRAspect; uniform float uRcy; uniform float uTime; uniform float uGrain;
-      uniform float uScreen; uniform vec3 uPaper; uniform vec2 uShift; uniform vec4 uCrop; uniform float uInkFar;
+      uniform float uScreen; uniform vec3 uPaper; uniform vec2 uShift; uniform vec4 uCrop; uniform float uInkFar; uniform float uCut;
       float iz(vec2 uv){ return 1.0 / max(-getViewZ(readDepth(uv)), 0.05); }
       float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+      float vnoise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+        return mix(mix(hash(i), hash(i + vec2(1., 0.)), f.x), mix(hash(i + vec2(0., 1.)), hash(i + vec2(1., 1.)), f.x), f.y); }
       void mainImage(const in vec4 ic, const in vec2 uv, out vec4 oc){
         vec2 t = uTexel; float c = iz(uv);
         float l = iz(uv - vec2(t.x, 0.)), r = iz(uv + vec2(t.x, 0.)), u = iz(uv + vec2(0., t.y)), d = iz(uv - vec2(0., t.y));
@@ -104,27 +108,37 @@ class FilmEffect extends Effect {
         vec2 rn = vec2((ndc.x - uShift.x) * uK * uAspect / uRAspect, (ndc.y - uShift.y) * uK);
         vec2 ruv = rn * 0.5 + 0.5;
         float inside = step(uCrop.x, ruv.x) * step(ruv.x, uCrop.z) * step(uCrop.y, ruv.y) * step(ruv.y, uCrop.w);
-        if (uReveal > 0.0 && inside > 0.0) {
-          vec3 rc = texture2D(uRender, ruv).rgb;
-          // the building materialises from the ground up with a soft, uneven front
-          float n = hash(floor(ruv * vec2(220., 124.))) * 0.06 + hash(floor(ruv * vec2(36., 20.))) * 0.08;
-          float h = ruv.y + n * 0.7;
-          float front = uReveal * 1.3 - 0.12;
-          float m = 1. - smoothstep(front - 0.015, front + 0.05, h);
-          float glow = (1. - smoothstep(0.0, 0.03, abs(h - front))) * (1. - smoothstep(0.9, 1.0, uReveal));
-          col = mix(col, rc, m);
-          col += vec3(1.0, 0.82, 0.62) * glow * 0.32;
+        // the building materialises from the ground up with a soft, uneven front
+        float n = vnoise(ruv * vec2(64., 36.)) * 0.05 + vnoise(ruv * vec2(11., 6.)) * 0.09;
+        float h = ruv.y + n * 0.7;
+        float front = uReveal * 1.3 - 0.12;
+        float m = (1. - smoothstep(front - 0.015, front + 0.05, h)) * step(0.0001, uReveal);
+        float glow = (1. - smoothstep(0.0, 0.03, abs(h - front))) * (1. - smoothstep(0.9, 1.0, uReveal)) * step(0.0001, uReveal);
+        if (uCut > 0.5) {
+          // the finished building, cut out on the page's paper, develops over the model in its exact place
+          vec4 rc = inside > 0.0 ? texture2D(uRender, ruv) : vec4(uPaper, 0.0);
+          // the world around the building gives way to the page first; the model stays until the front passes it
+          vec3 base = mix(col, uPaper, smoothstep(0.0, 0.55, uReveal) * (1.0 - rc.a));
+          col = mix(base, rc.rgb, max(rc.a, inside * uReveal) * m);
+          col += vec3(1.0, 0.82, 0.62) * glow * rc.a * 0.32;
+        } else {
+          if (inside > 0.0) {
+            vec3 rc = texture2D(uRender, ruv).rgb;
+            col = mix(col, rc, m);
+            col += vec3(1.0, 0.82, 0.62) * glow * 0.32;
+          }
+          // a hairline frame marks the screen while it forms
+          float edge = inside < 0.5 ? 0.0 : min(min(ruv.x - uCrop.x, uCrop.z - ruv.x) / (t.x * uK * uAspect / uRAspect), min(ruv.y - uCrop.y, uCrop.w - ruv.y) / (t.y * uK));
+          float frame = inside * (1. - smoothstep(0.6, 1.8, edge)) * uScreen;
+          col = mix(col, uInkC, frame * 0.8);
+          col = mix(col, mix(col, uPaper, 0.42), (1. - inside) * uReveal);
         }
-        // a hairline frame marks the screen while it forms
-        float edge = inside < 0.5 ? 0.0 : min(min(ruv.x - uCrop.x, uCrop.z - ruv.x) / (t.x * uK * uAspect / uRAspect), min(ruv.y - uCrop.y, uCrop.w - ruv.y) / (t.y * uK));
-        float frame = inside * (1. - smoothstep(0.6, 1.8, edge)) * uScreen;
-        col = mix(col, uInkC, frame * 0.8);
-        col = mix(col, mix(col, uPaper, 0.42), (1. - inside) * uReveal);
         // film grain, gentle vignette
         float g = hash(uv * vec2(1931., 1171.) + fract(uTime) * 61.) - 0.5;
-        col += g * uGrain;
+        float settle = uCut * uReveal;
+        col += g * uGrain * (1. - settle * 0.8);
         float vig = smoothstep(1.25, 0.35, length((uv - 0.5) * vec2(uAspect, 1.) * 0.9));
-        col *= mix(0.9, 1.0, vig);
+        col *= mix(mix(0.9, 1.0, vig), 1.0, settle);
         oc = vec4(col, ic.a);
       }`, { attributes: EffectAttribute.DEPTH, uniforms: new Map(Object.entries(u).map(([k, v]) => [k, new THREE.Uniform(v)])) });
   }
@@ -245,7 +259,7 @@ export class Hero {
     this.fu = {
       uInk: 1, uInkC: new THREE.Color('#191817'), uTexel: new THREE.Vector2(), uCrease: 0.0016,
       uRender: null, uReveal: 0, uK: 1, uAspect: 1, uRAspect: RENDER_CAM.aspect, uRcy: RENDER_CAM.cy,
-      uTime: 0, uGrain: 0.022, uScreen: 0, uPaper: new THREE.Color('#f2f0eb'), uShift: new THREE.Vector2(), uCrop: new THREE.Vector4(0, 0, 1, 1), uInkFar: 900,
+      uTime: 0, uGrain: 0.022, uScreen: 0, uPaper: new THREE.Color('#f2f0eb'), uShift: new THREE.Vector2(), uCrop: new THREE.Vector4(0, 0, 1, 1), uInkFar: 900, uCut: this.opts.cutout ? 1 : 0,
     };
     this.film = new FilmEffect(this.fu);
     this.tone = new ToneMappingEffect({ mode: ToneMappingMode.NEUTRAL });
@@ -329,14 +343,14 @@ export class Hero {
   /* the scene at a given moment of the film */
   apply(p, time) {
     const cam = this.camera, mu = this.mu, fu = this.film.uniforms;
-    const k = sampleKeys(KEYS, p, ['az', 'r', 'y', 'ty', 'fov']);
+    const k = sampleKeys(KEYS, Math.min(p, LAND), ['az', 'r', 'y', 'ty', 'fov']);
     const a = k.az * D2R;
     // a little parallax wobble so the camera breathes like a held shot
-    const breathe = Math.sin(time * 0.35) * 0.35 * smooth(0.12, 0.3, p) * (1 - smooth(0.82, 0.95, p));
+    const breathe = Math.sin(time * 0.35) * 0.35 * smooth(0.12, 0.3, p) * (1 - smooth(0.78, 0.88, p));
     cam.position.set(Math.cos(a) * k.r, k.y + breathe, -Math.sin(a) * k.r);
 
     // land exactly on the render's camera; widen the lens so the render sits inside as a screen
-    const land = smooth(0.82, 0.915, p);
+    const land = smooth(0.80, LAND, p);
     const aspect = this.w / this.h;
     const portrait = aspect < 0.9;
     // the window of the render shown as the screen: all of it on wide screens, the towers on a phone
@@ -401,7 +415,7 @@ export class Hero {
     mu.uBandAmt.value = amt * lit;
 
     // the screen
-    fu.get('uScreen').value = smooth(0.885, 0.925, p) * (1 - smooth(0.975, 1.0, p) * 0.6);
+    fu.get('uScreen').value = this.opts.cutout ? 0 : smooth(0.885, 0.925, p) * (1 - smooth(0.975, 1.0, p) * 0.6);
     fu.get('uReveal').value = smooth(0.925, 0.99, p);
     fu.get('uTime').value = time;
   }
