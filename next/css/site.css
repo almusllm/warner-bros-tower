@@ -192,11 +192,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .scenes .pin{position:relative}
 .scenes .reel{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center}
 .scenes .track{display:flex;gap:clamp(18px,2.6vw,44px);padding:0 var(--gut);will-change:transform}
-/* each scene at the proportion of the render on its slide, uncropped */
-.scene{flex:0 0 auto;width:min(86vw,calc((100vh - 200px) * 1.917),1640px);display:grid;gap:14px}
-.scene .frame{position:relative;aspect-ratio:1712/893;overflow:hidden;background:#000}
-.scene .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.scene .frame::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+/* each scene is the original render from the jury slide, whole, in a slide-sized (16:9) frame */
+.scene{flex:0 0 auto;width:min(86vw,calc((100vh - 200px) * 1.7778),1640px);display:grid;gap:14px}
+.scene .frame{position:relative;aspect-ratio:16/9;overflow:hidden}
+.scene .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.scene .frame::after{content:none}
 .scene .meta{display:flex;justify-content:space-between;align-items:baseline;gap:16px;color:rgba(242,240,235,.6)}
 .scene .meta h3{margin:0;font:400 clamp(26px,2.8vw,46px)/1 var(--serif);color:var(--paper);letter-spacing:-.01em}
 .scene .meta .r{display:flex;gap:8px;align-items:center}
