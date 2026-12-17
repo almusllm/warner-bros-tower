@@ -299,7 +299,8 @@ startHero();
   track.innerHTML = S.map(([n, t]) => `<figure class="scene"><div class="frame"><img src="assets/scenes/scene-${n}${mobile ? '-s' : ''}.webp" alt="Scene ${n}, ${t}" loading="lazy" decoding="async"></div><figcaption class="meta"><h3>${t}</h3><span class="r mono"><i></i>Scene ${n}</span></figcaption></figure>`).join('');
   const pin = $('#scenesPin');
   const count = $('#sceneCount');
-  const size = () => { const dist = Math.max(0, track.scrollWidth - innerWidth); pin.style.height = `${dist + innerHeight}px`; return dist; };
+  // on a phone the renders are wider than the screen, so the reel moves a little faster than the finger
+  const size = () => { const dist = Math.max(0, track.scrollWidth - innerWidth); pin.style.height = `${dist * (mobile ? 0.62 : 1) + innerHeight}px`; return dist; };
   let dist = size();
   addEventListener('resize', () => { dist = size(); ScrollTrigger.refresh(); });
   ScrollTrigger.create({
