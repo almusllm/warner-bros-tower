@@ -250,6 +250,13 @@ export class Hero {
     tex.colorSpace = THREE.SRGBColorSpace; tex.minFilter = THREE.LinearMipmapLinearFilter; tex.anisotropy = 4;
     this.film.uniforms.get('uRender').value = tex;
 
+    // start one step down on integrated and mobile graphics; the governor takes it from there
+    let gpu = '';
+    try { const g = renderer.getContext(); const d = g.getExtension('WEBGL_debug_renderer_info'); gpu = d ? g.getParameter(d.UNMASKED_RENDERER_WEBGL) : ''; } catch (_) {}
+    this.gpu = gpu;
+    this.tier = 0;
+    this.ft = [];
+    if (!mobile && /intel|mali|adreno|powervr|swiftshader|llvmpipe/i.test(gpu)) this.setTier(1, true);
     this.resize();
     this._onResize = () => this.resize();
     addEventListener('resize', this._onResize);
@@ -271,6 +278,22 @@ export class Hero {
   }
 
   set(progress) { this.progress = clamp(progress); this.dirty = true; }
+
+  /* quality steps: pixel ratio, multisampling, ambient occlusion, shadow resolution */
+  setTier(t, quiet) {
+    this.tier = t;
+    const dpr = window.devicePixelRatio || 1;
+    const pr = [Math.min(dpr, this.mobile ? 2 : 1.6), Math.min(dpr, 1.25), 1.0, 0.8][t];
+    this.renderer.setPixelRatio(pr);
+    this.composer.multisampling = this.mobile || t >= 2 ? 0 : 4;
+    if (this.ao) this.ao.enabled = t < 2;
+    const sm = [this.mobile ? 2048 : 4096, 2048, 2048, 1024][t];
+    if (this.sun.shadow.mapSize.x !== sm) {
+      this.sun.shadow.mapSize.set(sm, sm);
+      if (this.sun.shadow.map) { this.sun.shadow.map.dispose(); this.sun.shadow.map = null; }
+    }
+    if (!quiet) this.resize();
+  }
 
   /* the scene at a given moment of the film */
   apply(p, time) {
@@ -361,6 +384,17 @@ export class Hero {
       // an extra layer of inertia: the camera follows the scroll like a dolly on a track
       this.shown += d * (this.opts.instant ? 1 : 0.075);
       const animating = this.introAnim || moving || this.dirty;
+      // watch the frame budget while the film is moving and step down if the device is struggling
+      if (animating && this.wasAnimating && this.tier < 3) {
+        this.ft.push(now - this.lastNow);
+        if (this.ft.length > 40) this.ft.shift();
+        if (this.ft.length === 40) {
+          const avg = this.ft.reduce((a, b) => a + b, 0) / 40;
+          if (avg > 24) { this.setTier(this.tier + 1); this.ft.length = 0; }
+        }
+      }
+      this.wasAnimating = animating;
+      this.lastNow = now;
       if (!animating && !this.grainLive) return;
       this.apply(this.shown, time);
       this.composer.render();

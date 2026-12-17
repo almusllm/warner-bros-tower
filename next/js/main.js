@@ -145,7 +145,11 @@ async function startHero() {
   const rows = $$('#title h1 .row>span');
   gsap.set(rows, { yPercent: 110 });
   gsap.set(['#title .over', '#cue'], { autoAlpha: 0, y: 12 });
-  if (still) { hero.intro = 1; hero.dirty = true; } else { await hero.playIntro(2.8); }
+  if (still) {
+    // reduced motion: one still frame, the finished screen, and no long scroll
+    hero.intro = 1; ascent.style.height = '100vh'; hero.set(1); hero.shown = 1; hero.dirty = true;
+    ScrollTrigger.refresh();
+  } else { await hero.playIntro(2.8); }
   gsap.to(rows, { yPercent: 0, duration: 1.5, ease: 'expo.out', stagger: 0.1 });
   gsap.to(['#title .over', '#cue'], { autoAlpha: 1, y: 0, duration: 1.1, ease: 'power3.out', stagger: 0.12, delay: 0.3 });
   ascent.classList.remove('intro');
