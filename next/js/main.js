@@ -335,7 +335,7 @@ startHero();
 
 /* ================= 04 SCENES ================= */
 {
-  const S = [['01', 'The Main Entrance'], ['02', 'The Entrance'], ['03', 'Beneath the Bridges'], ['04', 'Different Worlds'], ['05', 'The Green Ribbon'], ['06', 'The Cinema Experience'], ['07', 'The Skybridge'], ['08', 'Above the Bridges'], ['09', 'The Grand Perspective'], ['10', 'The Grand Perspective']];
+  const S = [['01', 'The Main Entrance'], ['02', 'The Entrance'], ['03', 'Beneath the Bridges'], ['04', 'Different Worlds'], ['05', 'The Green Ribbon'], ['06', 'The Cinema Experience'], ['07', 'The Skybridge'], ['08', 'Above the Bridges'], ['09', 'The Side Perspective'], ['10', 'The Front Perspective']];
   const track = $('#track');
   track.innerHTML = S.map(([n, t]) => `<figure class="scene"><div class="frame"><img src="assets/scenes/scene-${n}${mobile ? '-s' : ''}.webp" alt="Scene ${n}, ${t}" loading="lazy" decoding="async"></div><figcaption class="meta"><h3>${t}</h3><span class="r mono"><i></i>Scene ${n}</span></figcaption></figure>`).join('');
   const pin = $('#scenesPin');
